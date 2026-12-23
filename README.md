@@ -9,4 +9,6 @@ It's one HTML file without a build step. GitHub Pages serves the `main` branch, 
 
 The download buttons ask GitHub for the latest release and link straight to its APK (Kikitori: the one for `arm64-v8a`). Without an answer they stay as written in the HTML.
 
-Yomitori's first open a pop-up saying that setting it up takes a few extra taps, and the section *Getting Yomitori going* shows them. Play Protect blocks apps with an accessibility service that come from a browser, in the countries where [that protection](https://developers.google.com/android/play-protect/warning-dev-guidance) is on, and Android greys out such an app's switch. Kikitori has no such service. The pictures (`img/setup-*.webp`) are from the Android 16 emulator.
+Yomitori's first open a pop-up saying that setting it up takes a few extra taps, and `setup.html` shows every one of them. Play Protect blocks apps with an accessibility service that come from a browser, in the countries where [that protection](https://developers.google.com/android/play-protect/warning-dev-guidance) is on, and Android greys out such an app's switch. Kikitori has no such service.
+
+`setup.html` is a list with one step per `<li>`, also readable without JavaScript. Its pictures (`img/setup/`) show Yomitori 6.6.0 on the Android 16 emulator; the block and the Play Store are drawn. The red frame's place is in percent of the picture. When Yomitori's setup screens change, the steps under "Set up" need new pictures.

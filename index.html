@@ -104,12 +104,8 @@ mark{background:#FFC43D;color:#2B2118;border-radius:4px;padding:0 2px}
 .steps p{max-width:42ch}
 
 .setup{background:var(--yel)}
-.setup .steps{grid-template-columns:repeat(4,1fr);gap:36px clamp(16px,2.6vw,36px);margin-top:clamp(32px,4vw,52px)}
-.shot{border:7px solid #2B2118;border-radius:26px;overflow:hidden;background:#2B2118;margin-bottom:18px;max-width:360px}
-.shot img{width:100%;border-radius:18px}
-.steps li:nth-child(odd) .shot{transform:rotate(-1.2deg)}.steps li:nth-child(even) .shot{transform:rotate(1deg)}
-.steps li p+p{margin-top:8px}
-.setup .note{margin-top:34px;max-width:78ch;font-size:15px}
+.setup .btn{--b:#2B2118;--f:#FFF6E0;margin-top:20px;max-width:320px}
+.setup .top .note{margin-top:22px;font-size:15px}.setup .top{align-items:start}
 
 dialog{border:0;padding:0;border-radius:26px;background:var(--paper);color:var(--ink);width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
 dialog::backdrop{background:#2B2118b3}
@@ -139,13 +135,11 @@ footer p{max-width:85ch}
 .tags{grid-template-columns:1fr;gap:0}.tags li{margin-top:38px;padding-block:24px 18px}.tags li+li::before{top:-34px;height:46px}
 .try .in,.top,.watch,.get{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr}.steps li{max-width:480px}
-.setup .steps{grid-template-columns:1fr 1fr}
 .watch .txt{order:-1}
 }
 @media(max-width:640px){
 body{font-size:16px}
 .facts{columns:1}
-.setup .steps{grid-template-columns:1fr}
 .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:10px 18px 12px;gap:18px}
 .shots figure{flex:0 0 72%;scroll-snap-align:center}
 }
@@ -227,16 +221,11 @@ body{font-size:16px}
 </ol>
 </div></section>
 
-<section class="setup band" id="setup"><div class="in">
-<div class="top"><h2>Getting Yomitori going</h2>
-<p>Android is careful with apps that can read the screen, and more so when they don't come from the Play Store. So there are a few extra taps, once.</p></div>
-<ol class="steps">
-<li><div class="shot"><img src="img/setup-source.webp" width="720" height="946" loading="lazy" alt="Android's page for Chrome, with the switch “Allow from this source”"></div><h3>Open the download</h3><p>If your browser may not install apps yet, Android brings you here. Switch it on and go back.</p></li>
-<li><div class="shot"><img src="img/setup-pause.webp" width="720" height="946" loading="lazy" alt="Play Protect asks “Pause app scanning instead?”, with the buttons Pause, Turn off and Cancel"></div><h3>Blocked by Play Protect?</h3><p>It says “App blocked to protect your device”, with nothing but OK. In the Play Store, tap your picture, then Play Protect, then the cog. Switch off “Scan apps with Play Protect” and choose Pause. Now open the download again.</p><p>Switch it back on afterwards. If you forget, it comes back the next day.</p></li>
-<li><div class="shot"><img src="img/setup-grey.webp" width="720" height="946" loading="lazy" alt="The accessibility settings, with Yomitori greyed out: “Controlled by Restricted Setting”"></div><h3>Yomitori greyed out?</h3><p>It asks to read the screen, which you allow in the accessibility settings. If it's grey there, tap it anyway. Android says no, but the next step only shows up after that.</p></li>
-<li><div class="shot"><img src="img/setup-unlock.webp" width="720" height="946" loading="lazy" alt="Yomitori's App info, with the menu open: “Allow restricted settings”"></div><h3>Unlock it</h3><p>Hold Yomitori's icon and open App info. Tap ⋮, then “Allow restricted settings”. Go back to the accessibility settings and switch Yomitori on.</p></li>
-</ol>
-<p class="note">Scammers want the same access, so the warnings are there for a reason, and Google doesn't know this app. Only do this for apps you trust. What Yomitori does with it is in <a href="https://github.com/niposch/yomitori">its code</a>: it reads the screen when you ask it to, on the phone.</p>
+<section class="setup band" id="setup"><div class="in top">
+<h2>Getting Yomitori going</h2>
+<div><p>Android is careful with apps that can read the screen, and more so when they don't come from the Play Store. So there are quite a few taps, once. Here's every one of them, with pictures.</p>
+<a class="btn" href="setup.html">Show me, tap by tap</a>
+<p class="note">Scammers want the same access, so the warnings are there for a reason, and Google doesn't know this app. Only do this for apps you trust. What Yomitori does with it is in <a href="https://github.com/niposch/yomitori">its code</a>: it reads the screen when you ask it to, on the phone.</p></div>
 </div></section>
 </main>
 
@@ -244,15 +233,15 @@ body{font-size:16px}
 <img src="img/bird-yomi.svg" alt="">
 <h2 id="before-h">This one takes a few extra taps</h2>
 <p>Yomitori reads the words on your screen. Android is wary of apps that can do that, so Play Protect may block it at first, and there's a switch to unlock.</p>
-<p>It takes a few minutes, once. The steps are on this page, with pictures.</p>
+<p>It takes a few minutes, once. There's a page that shows every tap.</p>
 <a class="btn" data-get="yomitori" href="https://github.com/niposch/yomitori/releases/latest">Download</a>
-<div class="row"><a href="#setup">Show me the steps first</a><button type="button">Not now</button></div>
+<div class="row"><a href="setup.html">Show me every tap</a><button type="button">Not now</button></div>
 </div></dialog>
 
 <section class="dark band" id="download"><div class="in">
 <div class="get">
 <div><img src="img/yomitori.svg" alt=""><h2>Yomitori</h2><p>Works on its own, in any app.</p>
-<dl><dt>Needs</dt><dd>Android 11 or newer, and <a href="#setup">a few extra taps</a></dd><dt>Source</dt><dd><a href="https://github.com/niposch/yomitori">niposch/yomitori on GitHub</a></dd><dt>Licence</dt><dd>GPL-3.0</dd><dt>Based on</dt><dd><a href="https://github.com/kvth/hiroi">Hiroi</a> by Kevin Thomas</dd></dl>
+<dl><dt>Needs</dt><dd>Android 11 or newer, and <a href="setup.html">a few extra taps</a></dd><dt>Source</dt><dd><a href="https://github.com/niposch/yomitori">niposch/yomitori on GitHub</a></dd><dt>Licence</dt><dd>GPL-3.0</dd><dt>Based on</dt><dd><a href="https://github.com/kvth/hiroi">Hiroi</a> by Kevin Thomas</dd></dl>
 <a class="btn" data-get="yomitori" href="https://github.com/niposch/yomitori/releases/latest">Download</a></div>
 <div class="k"><img src="img/kikitori.svg" alt=""><h2>Kikitori</h2><p>Add Yomitori for lookups and cards.</p>
 <dl><dt>Needs</dt><dd>Android 7 or newer</dd><dt>Source</dt><dd><a href="https://github.com/niposch/kikitori">niposch/kikitori on GitHub</a></dd><dt>Licence</dt><dd>GPL-3.0</dd><dt>Based on</dt><dd><a href="https://github.com/aleixrodriala/newtube">NewTube</a> and <a href="https://github.com/yuliskov/SmartTube">SmartTube</a></dd></dl>
@@ -277,11 +266,12 @@ for(const repo in file)fetch(`https://api.github.com/repos/niposch/${repo}/relea
 const apk=d&&d.assets.find(a=>file[repo].test(a.name));if(!apk)return;
 document.querySelectorAll(`[data-get=${repo}]`).forEach(a=>{a.href=apk.browser_download_url;a.textContent="Download "+d.tag_name.replace(/^\D+/,"")})
 }).catch(()=>{});
-// Yomitori's buttons first say what's coming. Its own button downloads, and the steps are there to follow meanwhile.
-const before=document.getElementById("before"),setup=document.getElementById("setup");
+// Yomitori's buttons first say what's coming. Its own button downloads, and then leads on to the taps that follow.
+const before=document.getElementById("before"),said=before.querySelector("h2");
 document.querySelectorAll("[data-get=yomitori]").forEach(a=>a.addEventListener("click",e=>{
 if(!before.contains(a)){e.preventDefault();before.showModal();return}
-if(a.href.endsWith(".apk")){before.close();setup.scrollIntoView()}}));
+if(a.classList.contains("on"))return;
+if(a.href.endsWith(".apk"))setTimeout(()=>{said.textContent="It's downloading";a.classList.add("on");a.textContent="Show me what's next";a.href="setup.html#menu"},400)}));
 before.addEventListener("click",e=>{if(e.target===before||e.target.closest(".row>*"))before.close()});
 }
 </script>
