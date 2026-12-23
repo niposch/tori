@@ -86,20 +86,9 @@ nav a:hover{text-decoration:underline}
 .watch .facts{columns:1;margin-top:22px}
 .watch .txt>p{font-size:19px;max-width:56ch;margin-top:18px}
 .tv{width:100%;max-width:390px;margin:auto}
-.tv .phone{max-width:none;color:#F3EEE6;background:#17120E;font-size:15px;line-height:1.45}
-.vid{position:relative}.vid img{border-radius:0}
-.vid p{position:absolute;inset:auto 8px 10px;text-align:center;font-size:17px;font-weight:700;color:#fff}
-.vid span{background:#000b;padding:3px 7px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tv .phone{max-width:340px}
+.wide{margin-top:clamp(36px,5vw,64px)}.wide .phone{max-width:1000px;transform:rotate(-.7deg)}.wide .note{text-align:center;margin-top:20px}
 mark{background:#FFC43D;color:#2B2118;border-radius:4px;padding:0 2px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;padding:12px}
-.chips span{border:1.5px solid #8a7d70;border-radius:9px;padding:3px 9px;font-size:13px}
-.chips .on{background:#8FD6CC;border-color:#8FD6CC;color:#17120E;font-weight:700}
-.rows{list-style:none;padding-bottom:16px}
-.rows li{display:grid;grid-template-columns:44px 1fr;padding:9px 12px}
-.rows li.on{background:#1F5AA6}
-.rows time{font-size:13px;padding-top:2px}
-.rows b{font-size:17px;font-weight:700;display:block}
-.rows i{font-style:normal;filter:blur(4px);user-select:none}
 .note{font-size:14px;font-weight:500}
 
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(18px,4vw,48px);margin-top:40px}
@@ -157,7 +146,7 @@ body{font-size:16px}
 </div>
 <div class="perch"><figure><img src="img/bird-yomi.svg" alt="Yomitori's red bird with よ on its belly"></figure><figure><img src="img/bird-kiki.svg" alt="Kikitori's blue bird in headphones, with き on its belly"></figure></div>
 <div class="wire"></div>
-<div class="names"><div><a href="#yomitori"><b>Yomitori</b></a><p>looks up words on your screen</p><span class="btn" data-get="yomitori">Not out yet</span></div><div class="k"><a href="#kikitori"><b>Kikitori</b></a><p>plays videos with subtitles you can tap</p><span class="btn" data-get="kikitori">Not out yet</span></div></div>
+<div class="names"><div><a href="#yomitori"><b>Yomitori</b></a><p>looks up words on your screen</p><a class="btn" data-get="yomitori" href="https://github.com/niposch/yomitori/releases/latest">Download</a></div><div class="k"><a href="#kikitori"><b>Kikitori</b></a><p>plays videos with subtitles you can tap</p><span class="btn" data-get="kikitori">Not out yet</span></div></div>
 </header>
 
 <main>
@@ -193,11 +182,7 @@ body{font-size:16px}
 </div></section>
 
 <section class="kiki band" id="kikitori"><div class="in watch">
-<figure class="tv"><div class="phone">
-<div class="vid"><img src="img/scene.svg" alt="A video of a persimmon branch in front of hills"><p lang="ja"><span>庭で鳥が<mark>鳴いている</mark>のが聞こえる。</span></p></div>
-<div class="chips"><span class="on">Pause after line</span><span>Repeat line</span><span>Gaps: fast</span><span>Translation: blurred</span></div>
-<ol class="rows" id="rows"></ol>
-</div><figcaption class="note">Drawn to show the idea, not a screenshot</figcaption></figure>
+<figure class="tv"><div class="phone"><picture><source srcset="img/kikitori-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/kikitori-transcript.webp" width="780" height="1734" alt="A film playing in Kikitori with its Japanese transcript below. The line being said is highlighted, its translation blurred"></picture></div></figure>
 <div class="txt"><h2>Kikitori<span lang="ja">聞き取り, “listening”</span></h2>
 <p>A YouTube player for immersion learning. Go through a video line by line, tap the words you don't know, and listen again.</p>
 <ul class="facts">
@@ -208,7 +193,10 @@ body{font-size:16px}
 <li>One tap on the bird turns all that off, for when you just want to watch.</li>
 <li>The lines are the video's own captions. If there are only YouTube's automatic ones, it says so.</li>
 </ul></div>
-</div></section>
+</div>
+<figure class="wide in"><div class="phone"><img src="img/kikitori-fullscreen.webp" width="1800" height="810" loading="lazy" alt="The film in full screen, with the transcript beside it"></div>
+<figcaption class="note">The film is <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</figcaption></figure>
+</section>
 
 <section class="band" id="together"><div class="in">
 <h2>Using them together</h2>
@@ -224,7 +212,7 @@ body{font-size:16px}
 <div class="get">
 <div><img src="img/yomitori.svg" alt=""><h2>Yomitori</h2><p>Works on its own, in any app.</p>
 <dl><dt>Needs</dt><dd>Android 11 or newer</dd><dt>Source</dt><dd><a href="https://github.com/niposch/yomitori">niposch/yomitori on GitHub</a></dd><dt>Licence</dt><dd>GPL-3.0</dd><dt>Based on</dt><dd><a href="https://github.com/kvth/hiroi">Hiroi</a> by Kevin Thomas</dd></dl>
-<span class="btn" data-get="yomitori">Not out yet</span></div>
+<a class="btn" data-get="yomitori" href="https://github.com/niposch/yomitori/releases/latest">Download</a></div>
 <div class="k"><img src="img/kikitori.svg" alt=""><h2>Kikitori</h2><p>Add Yomitori for lookups and cards.</p>
 <dl><dt>Needs</dt><dd>Android 7 or newer</dd><dt>Source</dt><dd><a href="https://github.com/niposch/kikitori">niposch/kikitori on GitHub</a></dd><dt>Licence</dt><dd>GPL-3.0</dd><dt>Based on</dt><dd><a href="https://github.com/aleixrodriala/newtube">NewTube</a> and <a href="https://github.com/yuliskov/SmartTube">SmartTube</a></dd></dl>
 <span class="btn" data-get="kikitori">Not out yet</span></div>
@@ -242,14 +230,13 @@ line.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.id===
 sheet.innerHTML=`<strong lang="ja">${w[1]}</strong><span lang="ja">${w[2]}</span><p>${w[3]}</p>${w[4]?`<small>${w[4]}</small>`:""}`};
 line.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
 show(4);
-// The buttons stay "Not out yet" until an app has a release, then fetch the newest APK.
+// The buttons go straight to the newest APK. Without an answer from GitHub they stay as they are.
 const file={yomitori:/\.apk$/,kikitori:/arm64-v8a\.apk$/};
 for(const repo in file)fetch(`https://api.github.com/repos/niposch/${repo}/releases/latest`).then(r=>r.ok?r.json():null).then(d=>{
 const apk=d&&d.assets.find(a=>file[repo].test(a.name));if(!apk)return;
 document.querySelectorAll(`[data-get=${repo}]`).forEach(b=>{const a=document.createElement("a");
 a.className="btn";a.href=apk.browser_download_url;a.textContent="Download "+d.tag_name.replace(/^\D+/,"");b.replaceWith(a)})
 }).catch(()=>{});
-document.getElementById("rows").innerHTML=[["0:38","朝、窓を開けた。","This morning I opened the window."],["0:42","庭で鳥が鳴いているのが聞こえる。","I can hear a bird singing in the garden.",1],["0:47","姿は見えないけれど、","I can't see it, but"],["0:50","きっと近くにいる。","it must be close by."]].map(r=>`<li${r[3]?' class="on"':""}><time>${r[0]}</time><div><b lang="ja">${r[1]}</b><i>${r[2]}</i></div></li>`).join("");
 }
 </script>
 </body>
