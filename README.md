@@ -1,6 +1,6 @@
 # tori.niposch.de
 
-The landing page for [Yomitori](https://github.com/niposch/yomitori) and Kikitori, two Android apps for learning Japanese.
+The landing page for [Yomitori](https://github.com/niposch/yomitori) and [Kikitori](https://github.com/niposch/kikitori), two Android apps for learning Japanese.
 
 It's one HTML file without a build step. GitHub Pages serves the `main` branch, so a push is live a minute later.
 
