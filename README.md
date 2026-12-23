@@ -8,3 +8,5 @@ It's one HTML file without a build step. GitHub Pages serves the `main` branch, 
 - `fonts/`: [Zen Maru Gothic](https://github.com/googlefonts/zen-marugothic) under the [SIL Open Font License](fonts/OFL.txt), from the npm package `@fontsource/zen-maru-gothic`. Only the parts with characters used on the page are here: new Japanese text may need more of them, added to `fonts/fonts.css`.
 
 The download buttons ask GitHub for the latest release and link straight to its APK (Kikitori: the one for `arm64-v8a`). Without an answer they stay as written in the HTML.
+
+Yomitori's first open a pop-up saying that setting it up takes a few extra taps, and the section *Getting Yomitori going* shows them. Play Protect blocks apps with an accessibility service that come from a browser, in the countries where [that protection](https://developers.google.com/android/play-protect/warning-dev-guidance) is on, and Android greys out such an app's switch. Kikitori has no such service. The pictures (`img/setup-*.webp`) are from the Android 16 emulator.
