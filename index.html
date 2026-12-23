@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yomitori and Kikitori</title>
+<meta name="description" content="Two Android apps for learning Japanese from what you read and watch. Yomitori looks up words on your screen, Kikitori makes video subtitles tappable.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/yomitori.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;
+--yel:light-dark(#FFC43D,#4A3206);--yel2:light-dark(#FFD978,#FFC43D);
+--teal:light-dark(#8FD6CC,#12403F);--teal2:light-dark(#B9E8E1,#8FD6CC);
+--ink:light-dark(#2B2118,#FFF3D6);--paper:light-dark(#FFFDF6,#1C1510);
+--dark:#2B2118;--cream:#FFF6E0;--red:#C8321F;--blue:#1F5AA6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{line-height:1.12;font-weight:900;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(34px,4.6vw,50px)}h3{font-size:20px;line-height:1.3}
+h2 span{display:block;font-size:19px;font-weight:700;margin-top:8px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,.dark:focus-visible{outline-color:#FFC43D}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(52px,7vw,96px)}
+
+.hero{background:linear-gradient(90deg,var(--yel) 50%,var(--teal) 50%)}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.say{text-align:center;padding-top:clamp(18px,4vw,48px)}
+.say h1{max-width:24ch;margin:auto}
+.say p{max-width:50ch;margin:16px auto 0;text-wrap:balance}
+.perch{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(20px,3vw,36px)}
+.perch figure{position:relative;display:grid;justify-items:center;padding-top:12px}
+.perch figure::before{content:"";position:absolute;bottom:0;width:min(82%,332px);aspect-ratio:1;transform:translateY(24%);border-radius:50%;background:var(--yel2)}
+.perch figure+figure::before{background:var(--teal2)}
+.perch{overflow:hidden}
+.perch img{position:relative;width:min(74%,300px)}
+.wire{height:7px;background:#2B2118;position:relative}
+.names{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.names a{padding:18px 14px 26px;text-decoration:none;line-height:1.35}
+.names b{display:block;font-size:clamp(23px,3vw,32px);font-weight:900}
+.names a:hover b{text-decoration:underline;text-decoration-thickness:3px}
+
+.dark{background:var(--dark);color:var(--cream)}
+.try .in{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 56px;align-items:center;padding-block:clamp(32px,4vw,56px)}
+.line{font-size:clamp(27px,3.7vw,44px);font-weight:700;line-height:1.55;margin-top:6px}
+.line button{all:unset;cursor:pointer;border-radius:7px;padding:5px 2px;border-bottom:3px solid #8FD6CC}
+.line button:hover{background:#4b3b2d}
+.line button[aria-pressed=true]{background:#FFC43D;color:#2B2118;border-color:#E8862F}
+.line button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sheet{background:#FFFDF6;color:#2B2118;border-radius:22px;padding:20px 24px;min-height:166px}
+.sheet strong{font-size:33px;font-weight:700;line-height:1.3;margin-right:12px}
+.sheet small{display:block;font-size:15px;color:#1F5AA6;margin-top:4px}
+
+.yomi{background:var(--yel)}.kiki{background:var(--teal)}
+.top{display:grid;grid-template-columns:1fr 1.25fr;gap:20px 56px;align-items:end}
+.top p{font-size:19px;max-width:56ch}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,56px);margin-top:clamp(32px,4vw,52px)}
+.shots figcaption,.tv figcaption{margin-top:14px;font-weight:700;text-align:center}
+.phone{border:7px solid #2B2118;border-radius:32px;overflow:hidden;background:#2B2118;max-width:320px;margin:auto}
+.phone img{width:100%;border-radius:24px}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(18px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
+.facts h3{margin-bottom:4px}
+
+.watch{display:grid;grid-template-columns:minmax(0,390px) 1fr;gap:36px clamp(36px,6vw,96px);align-items:center}
+.watch .facts{grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:32px}
+.watch .txt>p{font-size:19px;max-width:56ch;margin-top:18px}
+.tv{width:100%;max-width:390px;margin:auto}
+.tv .phone{max-width:none;color:#F3EEE6;background:#17120E;font-size:15px;line-height:1.45}
+.vid{position:relative}.vid img{border-radius:0}
+.vid p{position:absolute;inset:auto 8px 10px;text-align:center;font-size:17px;font-weight:700;color:#fff}
+.vid span{background:#000b;padding:3px 7px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark{background:#FFC43D;color:#2B2118;border-radius:4px;padding:0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:12px}
+.chips span{border:1.5px solid #8a7d70;border-radius:9px;padding:3px 9px;font-size:13px}
+.chips .on{background:#8FD6CC;border-color:#8FD6CC;color:#17120E;font-weight:700}
+.rows{list-style:none;padding-bottom:16px}
+.rows li{display:grid;grid-template-columns:44px 1fr;padding:9px 12px}
+.rows li.on{background:#1F5AA6}
+.rows time{font-size:13px;padding-top:2px}
+.rows b{font-size:17px;font-weight:700;display:block}
+.rows i{font-style:normal;filter:blur(4px);user-select:none}
+.note{font-size:14px;font-weight:500}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(18px,4vw,48px);margin-top:40px}
+.pic{height:210px;border-radius:22px;overflow:hidden;margin-bottom:18px;position:relative;background:url(img/scene.svg) center/cover;color:#2B2118}
+.pic .sub{position:absolute;inset:auto 0 22px;text-align:center;color:#fff;font-weight:700;font-size:19px}
+.pic .sub span{background:#000b;padding:5px 9px;border-radius:6px}
+.pic .pop{position:absolute;inset:auto 0 0;background:#FFFDF6;border-radius:20px 20px 0 0;padding:14px 20px 18px;line-height:1.4}
+.pic .pop b{font-size:25px;margin-right:8px}
+.pic.card{background:var(--teal);display:grid;place-items:center}
+.anki{background:#FFFDF6;border-radius:12px;box-shadow:7px 7px 0 #1F5AA6;width:min(82%,270px);display:grid;grid-template-columns:104px 1fr;gap:4px 14px;padding:14px;line-height:1.35}
+.anki img{grid-row:span 2;height:100%;object-fit:cover;border-radius:7px}
+.anki b{font-size:24px}.anki p{grid-column:1/-1;font-size:14px;border-top:1.5px solid #d9cfba;padding-top:8px;margin-top:6px}
+.steps p{max-width:42ch}
+
+.get{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(36px,6vw,96px)}
+.get>div{display:grid;grid-template-columns:96px 1fr;gap:6px 22px;align-content:start}
+.get img{width:96px;grid-row:span 2}
+.get h2{font-size:32px;align-self:end}
+.get p,.get dl,.get .btn{grid-column:1/-1}.get h2+p{grid-column:2}
+.get dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 20px;margin-block:14px}.get dt{color:#CDBFA8}
+.btn{display:block;text-align:center;padding:14px 20px;border-radius:14px;background:#FFC43D;color:#2B2118;font-weight:900;font-size:18px}
+.k .btn{background:#8FD6CC}
+footer{border-top:2px solid #5a4a3b;margin-top:56px;padding-top:22px;display:grid;gap:8px;font-size:15px}
+footer p{max-width:85ch}
+
+@media(min-width:821px){nav{justify-content:center;gap:44px}}
+@media(max-width:820px){
+.try .in,.top,.watch,.get{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr}.steps li{max-width:480px}
+.watch .txt{order:-1}
+}
+@media(max-width:640px){
+body{font-size:16px}
+.facts,.watch .facts{grid-template-columns:1fr;gap:20px}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:0 18px 8px;gap:18px}
+.shots figure{flex:0 0 72%;scroll-snap-align:center}
+}
+@media(prefers-reduced-motion:no-preference){
+.perch img{transform-origin:50% 100%;animation:bob 5s ease-in-out infinite}
+.perch figure+figure img{animation-delay:-2.2s}
+@keyframes bob{0%,86%,100%{transform:none}90%{transform:scaleY(.94)}95%{transform:scaleY(1.03)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav class="in"><a href="#yomitori">Yomitori</a><a href="#kikitori">Kikitori</a><a href="#together">Together</a><a href="#download">Download</a></nav>
+<div class="say in">
+<h1>Learn Japanese from what you read and watch</h1>
+<p>Two Android apps that put a dictionary one tap away, in the things you'd be reading and watching anyway.</p>
+</div>
+<div class="perch"><figure><img src="img/bird-yomi.svg" alt="Yomitori's red bird with よ on its belly"></figure><figure><img src="img/bird-kiki.svg" alt="Kikitori's blue bird in headphones, with き on its belly"></figure></div>
+<div class="wire"></div>
+<div class="names"><a href="#yomitori"><b>Yomitori</b>looks up words on your screen</a><a href="#kikitori"><b>Kikitori</b>plays videos with subtitles you can tap</a></div>
+</header>
+
+<main>
+<section class="dark try"><div class="in">
+<div><p>Try it: tap a word.</p><p class="line" lang="ja" id="line"></p></div>
+<div class="sheet" aria-live="polite" id="sheet"></div>
+</div></section>
+
+<section class="yomi band" id="yomitori"><div class="in">
+<div class="top"><h2>Yomitori<span lang="ja">読み取り, “reading”</span></h2>
+<p>A dictionary that opens over whatever you're reading: apps, web pages, games, videos and manga, even where text can't be selected. Press the floating bird, tap a word, carry on.</p></div>
+<div class="shots">
+<figure><div class="phone"><img src="img/tap.webp" width="720" height="1600" alt="A word tapped on a Japanese page, with its reading and meaning in a small sheet"></div><figcaption>Tap a word</figcaption></figure>
+<figure><div class="phone"><img src="img/manga.webp" width="720" height="1600" alt="A word looked up in a manga page's speech bubble"></div><figcaption>In pictures and manga too</figcaption></figure>
+<figure><div class="phone"><img src="img/lookup.webp" width="720" height="1600" alt="The sheet pulled up, with the sentence, dictionary entries and grammar"></div><figcaption>Pull up for the full entry</figcaption></figure>
+</div>
+<ul class="facts">
+<li><h3>Finds the dictionary form</h3><p><span lang="ja">食べさせられなかった</span> leads to <span lang="ja">食べる</span>, and the grammar in between is explained.</p></li>
+<li><h3>Uses your dictionaries</h3><p>It takes the same zip files as Yomitan, or downloads a good set for you.</p></li>
+<li><h3>Makes Anki cards</h3><p>With the word, its sentence, audio and a screenshot.</p></li>
+<li><h3>Translates</h3><p>One sentence or the whole screen, on the phone.</p></li>
+<li><h3>Reads on your phone</h3><p>Text is recognised on the device. Screenshots never leave it by themselves.</p></li>
+<li><h3>Works offline</h3><p>Once the dictionaries and extras are downloaded.</p></li>
+</ul>
+</div></section>
+
+<section class="kiki band" id="kikitori"><div class="in watch">
+<figure class="tv"><div class="phone">
+<div class="vid"><img src="img/scene.svg" alt="A video of a persimmon branch in front of hills"><p lang="ja"><span>庭で鳥が<mark>鳴いている</mark>のが聞こえる。</span></p></div>
+<div class="chips"><span class="on">Pause after line</span><span>Repeat line</span><span>Gaps: fast</span><span>Translation: blurred</span></div>
+<ol class="rows" id="rows"></ol>
+</div><figcaption class="note">Drawn to show the idea, not a screenshot</figcaption></figure>
+<div class="txt"><h2>Kikitori<span lang="ja">聞き取り, “listening”</span></h2>
+<p>A YouTube player made for immersion learning. Go through a video line by line, tap what you don't know, and hear it again until you do.</p>
+<ul class="facts">
+<li><h3>Subtitles you can tap</h3><p>Tap a word to look it up. Hold a line to join it with the next.</p></li>
+<li><h3>A transcript that follows</h3><p>Under the video, or beside it in full screen. Tap next to a line to play from there.</p></li>
+<li><h3>Your pace</h3><p>Pause after each line, repeat it, and speed through or skip the gaps where nobody talks.</p></li>
+<li><h3>Translation when you ask</h3><p>Blurred until you tap it, always shown, or off.</p></li>
+<li><h3>Off with one tap</h3><p>The bird in the player turns immersion mode off when you just want to watch.</p></li>
+<li><h3>Uses the video's captions</h3><p>Ones written by people if there are any, otherwise YouTube's automatic ones. It tells you which.</p></li>
+</ul></div>
+</div></section>
+
+<section class="band" id="together"><div class="in">
+<h2>Better as a pair</h2>
+<ol class="steps">
+<li><div class="pic"><p class="sub" lang="ja"><span>鳥が<mark>鳴いている</mark></span></p></div><h3>Tap a word in Kikitori</h3><p>The video waits while you look.</p></li>
+<li><div class="pic"><div class="pop"><b lang="ja">鳴く</b><span lang="ja">なく</span><br>to sing (bird); to make a sound (animal)</div></div><h3>Yomitori opens over the video</h3><p>With the same dictionaries and grammar hints as everywhere else.</p></li>
+<li><div class="pic card"><div class="anki"><img src="img/scene.svg" alt=""><b lang="ja">鳴く</b><span lang="ja">なく</span><p><span lang="ja">庭で鳥が鳴いているのが聞こえる。</span><br>Line audio, link to 0:42</p></div></div><h3>Keep the moment as a card</h3><p>The video's frame, the line said aloud and a link back to that second go into Anki.</p></li>
+</ol>
+</div></section>
+</main>
+
+<section class="dark band" id="download"><div class="in">
+<div class="get">
+<div><img src="img/yomitori.svg" alt=""><h2>Yomitori</h2><p>Works on its own, in any app.</p>
+<dl><dt>Needs</dt><dd>Android 11 or newer</dd><dt>Source</dt><dd><a href="https://github.com/niposch/yomitori">niposch/yomitori on GitHub</a></dd><dt>Based on</dt><dd><a href="https://github.com/kvth/hiroi">Hiroi</a> by Kevin Thomas</dd></dl>
+<span class="btn">Download coming soon</span></div>
+<div class="k"><img src="img/kikitori.svg" alt=""><h2>Kikitori</h2><p>Add Yomitori for lookups and cards.</p>
+<dl><dt>Needs</dt><dd>Android 7 or newer</dd><dt>Source</dt><dd>On GitHub with the first release</dd><dt>Based on</dt><dd><a href="https://github.com/aleixrodriala/newtube">NewTube</a> and <a href="https://github.com/yuliskov/SmartTube">SmartTube</a></dd></dl>
+<span class="btn">Download coming soon</span></div>
+</div>
+<footer><p>Both are independent projects, not made or endorsed by the authors of the apps they build on. Kikitori isn't affiliated with YouTube.</p><p>Made by <a href="https://niposch.de">niposch</a>. <span lang="ja">鳥</span> (tori) means bird, which is why there are two.</p></footer>
+</div></section>
+
+<script>
+{
+const words=[["庭","庭","にわ","garden; yard"],["で"],["鳥","鳥","とり","bird"],["が"],["鳴いている","鳴く","なく","to sing (bird); to make a sound (animal)","鳴いている: 〜ている, an action in progress"],["のが"],["聞こえる","聞こえる","きこえる","to be heard; to be audible"],["。"]];
+const line=document.getElementById("line"),sheet=document.getElementById("sheet");
+line.innerHTML=words.map((w,i)=>w[1]?`<button type="button" id="w${i}" aria-pressed="false">${w[0]}</button>`:w[0]).join("");
+const show=i=>{const w=words[i];
+line.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.id==="w"+i));
+sheet.innerHTML=`<strong lang="ja">${w[1]}</strong><span lang="ja">${w[2]}</span><p>${w[3]}</p>${w[4]?`<small>${w[4]}</small>`:""}`};
+line.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+show(4);
+document.getElementById("rows").innerHTML=[["0:38","朝、窓を開けた。","This morning I opened the window."],["0:42","庭で鳥が鳴いているのが聞こえる。","I can hear a bird singing in the garden.",1],["0:47","姿は見えないけれど、","I can't see it, but"],["0:50","きっと近くにいる。","it must be close by."]].map(r=>`<li${r[3]?' class="on"':""}><time>${r[0]}</time><div><b lang="ja">${r[1]}</b><i>${r[2]}</i></div></li>`).join("");
+}
+</script>
+</body>
+</html>
