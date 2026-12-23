@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Yomitori and Kikitori</title>
-<meta name="description" content="Two free, open source Android apps for learning Japanese. Yomitori looks up words on your screen, Kikitori makes video subtitles tappable.">
+<meta name="description" content="Two free, open source Android apps for learning Japanese, without a subscription. Yomitori looks up words on your screen, Kikitori makes video subtitles tappable.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/yomitori.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -29,7 +29,10 @@ a{color:inherit;text-underline-offset:4px}
 .band{padding-block:clamp(52px,7vw,96px)}
 
 .hero{background:linear-gradient(90deg,var(--yel) 50%,var(--teal) 50%)}
-.say{text-align:center;padding-top:clamp(28px,4vw,52px)}
+nav{display:flex;justify-content:space-between;padding-top:8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.say{text-align:center;padding-top:clamp(12px,3vw,32px)}
 .say h1{max-width:24ch;margin:auto}
 .say p{max-width:50ch;margin:16px auto 0;text-wrap:balance}
 .perch{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(20px,3vw,36px)}
@@ -39,6 +42,7 @@ a{color:inherit;text-underline-offset:4px}
 .perch{overflow:hidden}
 .perch img{position:relative;width:min(74%,300px)}
 .wire{height:7px;background:#2B2118;position:relative}
+.hero{border-bottom:7px solid #2B2118}
 .names{display:grid;grid-template-columns:1fr 1fr;text-align:center}
 .names>div{display:flex;flex-direction:column;align-items:center;padding:16px 12px 28px;line-height:1.35}
 .names a{text-decoration:none}.names p{margin-bottom:auto}
@@ -57,6 +61,16 @@ a{color:inherit;text-underline-offset:4px}
 .sheet strong{font-size:33px;font-weight:700;line-height:1.3;margin-right:12px}
 .sheet small{display:block;font-size:15px;color:#1F5AA6;margin-top:4px}
 
+.open{padding-bottom:clamp(44px,6vw,80px);overflow:hidden}
+.tags{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,48px);padding-top:0}
+.tags li{position:relative;margin-top:46px;padding:26px 22px 22px;border-radius:16px;background:var(--t);color:#2B2118;transform-origin:50% -46px}
+.tags li::before{content:"";position:absolute;left:50%;top:-60px;height:72px;width:4px;margin-left:-2px;background:light-dark(#2B2118,#8a7d70)}
+.tags li::after{content:"";position:absolute;left:50%;top:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#2B2118}
+.tags li:nth-child(1){--t:#FFC43D;transform:rotate(-1.5deg)}.tags li:nth-child(2){--t:#FFF0CC;transform:rotate(1deg)}.tags li:nth-child(3){--t:#8FD6CC;transform:rotate(-.8deg)}
+.tags h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px}
+.code p{flex:1 1 420px;max-width:64ch}
+.code a{font-weight:700}
 .yomi{background:var(--yel)}.kiki{background:var(--teal)}
 .top{display:grid;grid-template-columns:1fr 1.25fr;gap:20px 56px;align-items:end}
 .top p{font-size:19px;max-width:56ch}
@@ -113,7 +127,9 @@ a.btn:hover{text-decoration:underline}
 footer{border-top:2px solid #5a4a3b;margin-top:56px;padding-top:22px;display:grid;gap:8px;font-size:15px}
 footer p{max-width:85ch}
 
+@media(min-width:821px){nav{justify-content:center;gap:44px}}
 @media(max-width:820px){
+.tags{grid-template-columns:1fr;gap:0}.tags li{margin-top:38px;padding-block:24px 18px}.tags li+li::before{top:-34px;height:46px}
 .try .in,.top,.watch,.get{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr}.steps li{max-width:480px}
 .watch .txt{order:-1}
@@ -134,9 +150,10 @@ body{font-size:16px}
 </head>
 <body>
 <header class="hero">
+<nav class="in"><a href="#yomitori">Yomitori</a><a href="#kikitori">Kikitori</a><a href="#open">Open source</a><a href="#download">Download</a></nav>
 <div class="say in">
 <h1>Two birds for learning Japanese</h1>
-<p>Yomitori and Kikitori are Android apps by <a href="https://niposch.de">Nick</a>. They're a hobby project, free and open source.</p>
+<p>Yomitori and Kikitori are Android apps by <a href="https://niposch.de">Nick</a>. They're a hobby project: open source, free, and without a subscription.</p>
 </div>
 <div class="perch"><figure><img src="img/bird-yomi.svg" alt="Yomitori's red bird with よ on its belly"></figure><figure><img src="img/bird-kiki.svg" alt="Kikitori's blue bird in headphones, with き on its belly"></figure></div>
 <div class="wire"></div>
@@ -144,6 +161,15 @@ body{font-size:16px}
 </header>
 
 <main>
+<section class="open" id="open"><div class="in">
+<ul class="tags">
+<li><h2>No subscription</h2><p>No monthly plan, nothing to buy, no ads. You don't sign up for anything with me either.</p></li>
+<li><h2>Open source</h2><p>All the code is on GitHub under the GPL. Read it, change it, or build the apps yourself.</p></li>
+<li><h2>On your phone</h2><p>Your dictionaries, the text recognition and the lookups are on the phone. There's no server of mine and no tracking. The internet is there for videos, example sentences and word audio.</p></li>
+</ul>
+<div class="code"><p>I make these in my spare time, on top of other people's open source apps. If you know some Kotlin or found a bug, come and join in.</p><a href="https://github.com/niposch/yomitori">Yomitori's code</a><a href="https://github.com/niposch/kikitori">Kikitori's code</a></div>
+</div></section>
+
 <section class="dark try"><div class="in">
 <div><p>Try it: tap a word.</p><p class="line" lang="ja" id="line"></p></div>
 <div class="sheet" aria-live="polite" id="sheet"></div>
