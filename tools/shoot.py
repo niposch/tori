@@ -51,7 +51,13 @@ def view(code, text):
     data = base64.b64encode(text.encode()).decode()
     shell(f"am start -S -n com.android.htmlviewer/.HTMLViewerActivity -a android.intent.action.VIEW -t text/html -d 'data:text/html;charset=utf-8;base64,{data}'")
     wait(re.escape(pages.title(code)))
-    return steady()
+    # The title is there a moment before the page
+    end = time.time() + 15
+    while time.time() < end:
+        image = steady()
+        if image.crop((0, 212, 1080, 2336)).convert("L").getextrema()[0] < 80:
+            return image
+    raise RuntimeError(f"The page in {NAMES[code]} stayed empty")
 
 
 def marked(image):
@@ -65,7 +71,7 @@ def marked(image):
 def look_up(at, name):
     tap_at(*at, pause=2)
     wait("Close.*", 5)
-    if find("No dictionary entry found"):
+    if not find(rf"{name[-2:].upper()}(\s+auto)?"):
         # Yomitori 6.8.0 takes a page in Ukrainian for Russian if both are learned: the language is chosen, as people would
         print(f"{name}: the language wasn't noticed", flush=True)
         tap(r"\w\w\s+auto")
@@ -162,13 +168,15 @@ if __name__ == "__main__":
     mine = not emulator.running()
     if mine:
         emulator.start()
-    emulator.update()
-    emulator.first_start()
-    status_bar()
-    apps = {"yomitori": yomitori, "kikitori": kikitori}
-    given = sys.argv[1:]
-    for app in [a for a in given if a in apps] or apps:
-        apps[app]([c for c in given if c in pages.LINES] or list(pages.LINES))
-    (OUT / "versions.txt").write_text("".join(f"{package} {emulator.version(package)}\n" for package in emulator.APPS), newline="\n")
-    if mine:
-        emulator.stop()
+    try:
+        emulator.update()
+        emulator.first_start()
+        status_bar()
+        apps = {"yomitori": yomitori, "kikitori": kikitori}
+        given = sys.argv[1:]
+        for app in [a for a in given if a in apps] or apps:
+            apps[app]([c for c in given if c in pages.LINES] or list(pages.LINES))
+        (OUT / "versions.txt").write_text("".join(f"{package} {emulator.version(package)}\n" for package in emulator.APPS), newline="\n")
+    finally:
+        if mine:
+            emulator.stop()

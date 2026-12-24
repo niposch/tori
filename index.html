@@ -92,6 +92,14 @@ nav a:hover{text-decoration:underline}
 .watch figcaption{margin-top:14px;font-weight:700;text-align:center}
 .phone{border:7px solid #2B2118;border-radius:32px;overflow:hidden;background:#2B2118;max-width:320px;margin:auto}
 .phone img{width:100%;border-radius:24px}
+.clips{display:flex;flex-wrap:wrap;justify-content:center;align-items:end;gap:36px clamp(24px,3.5vw,56px);margin-top:clamp(40px,5vw,68px)}.clips:empty{display:none}
+.clips figure{width:min(100%,290px)}.clips .long,.clips .on.long{width:min(100%,640px)}.clips .phone{max-width:none;position:relative}
+.clips video{display:block;width:100%;height:auto;border-radius:24px;background:#000}
+.clips button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.clips button::before{content:"";width:84px;height:84px;border-radius:50%;background:#FFC43D;border:5px solid #2B2118;box-shadow:0 6px 0 #2B2118;transition:transform .15s}.kiki .clips button::before{background:#8FD6CC}
+.clips button::after{content:"";position:absolute;border:solid transparent;border-width:18px 0 18px 29px;border-left-color:#2B2118;margin-left:8px}
+.clips button:hover::before{transform:scale(1.07)}.clips button:focus-visible{outline:4px solid #1F5AA6;outline-offset:-10px;border-radius:24px}
+.clips figcaption{margin-top:14px;font-weight:700;text-align:center;line-height:1.4}.clips small{display:block;font-size:14px;font-weight:500;margin-top:4px}
 .facts{padding-left:1.1em;columns:2;column-gap:clamp(28px,5vw,72px);margin-top:clamp(32px,4vw,48px)}
 .facts li{break-inside:avoid;padding-bottom:12px;max-width:58ch}.facts li::marker{color:var(--ink)}
 
@@ -117,7 +125,7 @@ mark{background:#FFC43D;color:#2B2118;border-radius:4px;padding:0 2px}
 .note{font-size:14px;font-weight:500}
 
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(18px,4vw,48px);margin-top:40px}
-.pic{height:210px;border-radius:22px;overflow:hidden;margin-bottom:18px;position:relative;background:url(img/garden.svg) center/cover;color:#2B2118}
+.pic{height:210px;border-radius:22px;overflow:hidden;margin-bottom:18px;position:relative;background:#6FB183 url(img/garden.svg) center -40px/cover no-repeat;color:#2B2118}
 .pic .sub{position:absolute;inset:auto 0 22px;text-align:center;color:#fff;font-weight:700;font-size:19px}
 .pic .sub span{background:#000b;padding:5px 9px;border-radius:6px}
 .pic .pop{position:absolute;inset:auto 0 0;background:#FFFDF6;border-radius:20px 20px 0 0;padding:14px 20px 18px;line-height:1.4}
@@ -167,7 +175,7 @@ footer p{max-width:85ch}
 @media(max-width:640px){
 body{font-size:16px}
 .facts{columns:1}.pair{gap:18px 12px}.pick button{font-size:17px;padding-inline:14px}.pick ul{right:auto;width:min(280px,calc(100vw - 36px))}.pick+.pick ul{left:auto;right:0}
-nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-radius:24px}.watch .phone img{border-radius:18px}.watch figcaption{font-size:15px;line-height:1.35}
+nav a{font-size:15px}.clips{gap:28px 16px}.clips figure:not(.long,.on,:only-child){width:calc(50% - 8px)}.clips .phone{border-width:5px}.clips figure:not(.on,.long) figcaption{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-radius:24px}.watch .phone img{border-radius:18px}.watch figcaption{font-size:15px;line-height:1.35}
 }
 @media(prefers-reduced-motion:no-preference){
 .perch img{transform-origin:50% 100%;animation:bob 5s ease-in-out infinite}
@@ -227,6 +235,7 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 <li>If you use Anki, one tap makes a card with the sentence, sound and picture.</li>
 </ul>
 </div>
+<div class="clips" data-clips="yomitori"></div>
 </div></section>
 
 <section class="kiki band" id="kikitori"><div class="in">
@@ -240,7 +249,8 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 <li>Translations can stay blurred until you tap them, so you can guess first.</li>
 <li>Just want to watch? One tap on the bird turns all that off.</li>
 </ul>
-</div></div>
+</div>
+<div class="clips" data-clips="kikitori"></div></div>
 <figure class="wide in"><div class="phone"><img data-app="full" src="img/app/full-es.webp" width="1600" height="720" loading="lazy" alt="The film in full screen, with its lines beside it"></div><figcaption class="note">The film is <a data-film href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</figcaption></figure>
 </section>
 
@@ -362,6 +372,14 @@ const film=document.querySelector("[data-film]"),t=tears.includes(c);film.textCo
 const all={plain:text(c),marked:text(c,1),pop:`<b>${w[1]}</b>${w[3]?`<i>${w[3]}</i>`:""}<br><span lang="${into}" dir="auto">${means[into][1]}</span>`};
 document.querySelectorAll("[data-t]").forEach(e=>{e.lang=c;e.innerHTML=all[e.dataset.t]});
 el("ready").hidden=c!=="ja"};
+// Recordings of the apps, in img/video/: name.mp4 and its first picture name.webp, [name, width, height, what it shows, credit]. Nothing loads before someone presses play, and they start without sound
+const clips={yomitori:[],kikitori:[]};
+for(const e of document.querySelectorAll("[data-clips]"))for(const [name,w,h,what,credit] of clips[e.dataset.clips]){
+const f=document.createElement("figure");f.className=w>h?"long":"";
+f.innerHTML=`<div class="phone"><video src="img/video/${name}.mp4" poster="img/video/${name}.webp" width="${w}" height="${h}" preload="none" playsinline muted></video><button type="button" aria-label="Play: ${what}"></button></div><figcaption>${what}${credit?`<small>${credit}</small>`:""}</figcaption>`;
+const v=f.querySelector("video"),b=f.querySelector("button");
+b.addEventListener("click",()=>{document.querySelectorAll(".clips video").forEach(o=>o.pause());b.remove();f.classList.add("on");v.muted=true;v.controls=true;v.play();v.focus()});
+e.append(f)}
 const draw=()=>{pictures();const w=lines[now.learn],n=percent(),b=named(now.speak);
 line.lang=now.learn;
 line.innerHTML=w.map((x,i)=>typeof x==="string"?x:`<button type="button" id="w${i}" aria-pressed="false">${x[0]}</button>`).join("");

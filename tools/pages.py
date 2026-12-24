@@ -15,7 +15,14 @@ def const(name):
 
 
 LINES = const("lines")
-STORY = json.loads((pathlib.Path(__file__).parent / "story.json").read_text("utf-8"))
+# What's said around that sentence on the page, and in the comic, where the word to tap is in brackets
+TOOLS = pathlib.Path(__file__).resolve().parent
+STORY = json.loads((TOOLS / "story.json").read_text("utf-8"))
+art = lambda path: re.sub(r"<svg ", '<svg preserveAspectRatio="xMidYMax meet" ', path.read_text("utf-8").strip(), count=1)
+YOMI, KIKI = art(SITE / "img/bird-yomi.svg"), art(SITE / "img/bird-kiki.svg")
+APPLE, CORE = art(TOOLS / "apple.svg"), art(TOOLS / "core.svg")
+# Facing the other way, with their letters the right way round
+YOMI_LEFT, KIKI_RIGHT = art(TOOLS / "yomi-left.svg"), art(TOOLS / "kiki-right.svg")
 
 
 def sentence(code, marked):
@@ -36,17 +43,24 @@ def html(code, body, style):
 
 
 def page(code, marked=None):
-    a, b, c, d = STORY[code]
+    a, b, c, d = STORY["page"][code]
     gap = SPACED(code)
     return html(code, f"{GARDEN}<p>{a}{gap}{b}</p><p>{sentence(code, marked)}</p><p>{c}</p><p>{d}</p>", "p{margin:20px 20px}")
 
 
-def comic(code, marked=None):
-    a, b, c, d = STORY[code]
-    garden = GARDEN.replace("<svg ", '<svg preserveAspectRatio="xMidYMax slice" ', 1)
-    panel = lambda words: f'<div>{garden}{"".join(f"<p>{w}</p>" for w in words)}</div>'
-    return html(code, panel([a, b]) + panel([sentence(code, marked)]) + panel([c, d]), """
-body{background:#fff;padding:14px;display:grid;gap:12px;height:545px;grid-template-rows:1fr 1.15fr 1fr}
-div{border:3px solid #2B2118;position:relative;overflow:hidden}svg{position:absolute;inset:0;height:100%}div:not(:nth-child(2)) svg{filter:grayscale(1) contrast(1.15)}
-p{position:absolute;margin:0;background:#fff;border:2.5px solid #2B2118;border-radius:40px;padding:8px 18px;font-size:20px;line-height:1.4;max-width:62%;text-align:center}
-p:nth-of-type(1){left:14px;top:14px}p:nth-of-type(2){right:14px;bottom:14px}div:nth-child(2) p{left:50%;transform:translateX(-50%);width:max-content;max-width:78%;box-sizing:border-box}""")
+def comic(code, marked=False):
+    word = rf'<span style="background:{MARK};color:{MARK}">\1</span>' if marked else r"\1"
+    a, b, c, d = (re.sub(r"\[(.*?)\]", word, line) for line in STORY["comic"][code])
+    hills = re.sub(r"<svg x=.*?</svg>", "", GARDEN, flags=re.S).replace("<svg ", '<svg preserveAspectRatio="xMidYMax slice" ', 1)
+    thing = lambda drawing, place: f'<i style="{place}">{drawing}</i>'
+    left, right, first, then = YOMI, KIKI, "left:4%;top:6%", "right:4%;top:22%"
+    if code == "ja":
+        # Written downwards, and the bubble on the right is read first
+        left, right, first, then = KIKI_RIGHT, YOMI_LEFT, "right:4%;top:6%", "left:4%;top:6%"
+    return html(code, f"""<div>{hills}{thing(YOMI, "width:23%;left:11%;bottom:9%")}{thing(APPLE, "width:11%;left:42%;bottom:10%")}<p style="right:4%;top:7%">{a}</p></div>
+<div style="background:#FFE39A">{thing(KIKI, "width:28%;right:5%;bottom:5%")}{thing(CORE, "width:11%;right:38%;bottom:6%")}<p style="left:4%;top:7%">{b}</p></div>
+<div style="background:repeating-conic-gradient(from 0deg at 50% 75%,#F7B7A3 0 10deg,#FFD9CB 0 20deg)">{thing(left, "width:24%;left:16%;bottom:6%")}{thing(right, "width:24%;right:16%;bottom:6%")}<p style="{first}">{c}</p><p style="{then}">{d}</p></div>""", """
+body{background:#fff;padding:12px;display:grid;gap:9px;height:620px;grid-template-rows:repeat(3,1fr);font:700 21px/1.3 sans-serif}
+div{border:3px solid #2B2118;border-radius:3px;position:relative;overflow:hidden}div>svg{position:absolute;inset:0;height:100%}
+i{position:absolute;display:block}
+p{position:absolute;margin:0;background:#fff;border:2.5px solid #2B2118;border-radius:36px;padding:9px 18px;max-width:62%;box-sizing:border-box;text-wrap:balance}:lang(ja) p{writing-mode:vertical-rl;padding:14px 8px;font-size:20px}""")

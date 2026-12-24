@@ -5,6 +5,7 @@ The landing page for [Yomitori](https://github.com/niposch/yomitori) and [Kikito
 It's one HTML file without a build step. GitHub Pages serves the `main` branch, so a push is live a minute later.
 
 - `img/`: the apps' icons and the birds. `img/app/` has the screenshots, one of each kind per language learned (`page-es.webp`); the script loads the ones for the language chosen.
+- `img/video/`: recordings of the apps, once there are any. Each is a line in `clips` in `index.html`; without one, the page shows no place for them.
 - `tools/`: takes those screenshots, see below.
 - `fonts/`: [Zen Maru Gothic](https://github.com/googlefonts/zen-marugothic) under the [SIL Open Font License](fonts/OFL.txt), from the npm package `@fontsource/zen-maru-gothic`. Only the parts with characters used on the page are here: new Japanese text may need more of them, added to `fonts/fonts.css`.
 
@@ -19,7 +20,7 @@ python tools/shoot.py yomitori es fr     just one app's, or some languages'
 
 It starts an emulator of its own (`screenshots`), installs the latest releases of both apps, takes the pictures, writes them to `img/app/` and shuts the emulator down. The first time it makes the emulator and downloads the dictionaries of all 18 languages, which stay for the next time. It needs Python with Pillow, `adb` and `gh` on the path, and Android Studio's Android 16 image (`android-36.1`, Google Play, x86_64).
 
-- `page` and `comic` are Yomitori over a page and a comic made from `lines` in `index.html` and `tools/story.json`.
+- `page` and `comic` are Yomitori over a page and a comic made from `lines` in `index.html` and `tools/story.json`. In the comic, the word in brackets is the one tapped: choose one whose first meanings are friendly in Yomitori's dictionary.
 - `lines` and `full` are Kikitori playing [Sintel](https://durian.blender.org), or [Tears of Steel](https://mango.blender.org) for Czech and Indonesian, both © Blender Foundation, CC BY 3.0. Neither has Korean subtitles, so Korean shows the English ones. `ready` is the Get ready tab, for Japanese.
 
 If the apps' buttons move, the script stops and says what it was looking for and what was on the screen. The few places it taps without looking are at the top of `tools/shoot.py`.

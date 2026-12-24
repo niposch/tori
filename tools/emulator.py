@@ -55,7 +55,13 @@ def start():
 
 
 def stop():
-    adb("emu", "kill", check=False)
+    """Shuts it down as one would a phone: switched off hard, it can lose files written just before, such as dictionaries"""
+    adb("shell", "sync; reboot -p", check=False)
+    end = time.time() + 60
+    while SERIAL in subprocess.run(["adb", "devices"], capture_output=True, text=True).stdout:
+        if time.time() > end:
+            return adb("emu", "kill", check=False)
+        time.sleep(1)
 
 
 def version(package):
