@@ -53,6 +53,7 @@ nav a:hover{text-decoration:underline}
 .dark{background:var(--dark);color:var(--cream)}
 .try{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 56px;align-items:center;margin-top:clamp(32px,4vw,48px)}
 .line:lang(zh),.line:lang(ko),.sheet :lang(zh),.sheet :lang(ko),[role=option]:lang(zh),[role=option]:lang(ko){font-family:system-ui,sans-serif}
+.lead{font-size:19px;max-width:56ch;margin-top:14px}
 .pair{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:22px clamp(20px,3vw,44px);align-items:end;margin-top:clamp(26px,3vw,40px)}
 .pick{position:relative}.pick span{display:block;font-weight:700;margin-bottom:6px}
 .pick button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:56px;padding:8px 18px;border-radius:16px;background:#FFC43D;color:#2B2118;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -205,7 +206,7 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 <nav class="in"><a href="#languages">Languages</a><a href="#yomitori">Yomitori</a><a href="#kikitori">Kikitori</a><a href="#everything">Everything</a><a href="#download">Download</a></nav>
 <div class="say in">
 <h1>Two birds for learning languages</h1>
-<p>Free Android apps, open source, without a subscription.</p>
+<p>Read and watch in 18 languages, and tap the words you don't know. Two free Android apps.</p>
 </div>
 <div class="perch"><figure><img src="img/bird-yomi.svg" alt="Yomitori's red bird with よ on its belly"></figure><figure><img src="img/bird-kiki.svg" alt="Kikitori's blue bird in headphones, with き on its belly"></figure></div>
 <div class="wire"></div>
@@ -215,51 +216,53 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 <main>
 <section class="open" id="open"><div class="in">
 <ul class="tags">
-<li><h2>No subscription</h2><p>No ads and no account.</p></li>
-<li><h2>Open source</h2><p>Look inside, or join in.</p></li>
-<li><h2>On your phone</h2><p>No server of mine, no tracking.</p></li>
+<li><h2>No subscription</h2><p>Nothing to buy, no ads, and no account with me.</p></li>
+<li><h2>Open source</h2><p>Read the code, change it, or come and help.</p></li>
+<li><h2>On your phone</h2><p>Words are looked up on the phone. I have no server, and nothing is tracked.</p></li>
 </ul>
 <p class="code"><span>A hobby project by <a href="https://niposch.de">Nick</a></span><a href="https://github.com/niposch/yomitori">Yomitori's code</a><a href="https://github.com/niposch/kikitori">Kikitori's code</a></p>
 </div></section>
 
 <section class="dark band" id="languages"><div class="in">
 <h2>Which language is yours?</h2>
+<p class="lead">You don't need English for this. Words are explained in your own language, and in English only where that's missing.</p>
 <div class="pair">
 <div class="pick"><span id="learn-l">I'm learning</span><button type="button" id="learn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="learn-o" aria-labelledby="learn-l learn"></button><ul role="listbox" id="learn-o" aria-labelledby="learn-l" hidden></ul></div>
 <div class="pick"><span id="speak-l">I speak</span><button type="button" id="speak" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="speak-o" aria-labelledby="speak-l speak"></button><ul role="listbox" id="speak-o" aria-labelledby="speak-l" hidden></ul></div>
 <div class="known" aria-live="polite"><div class="bar" aria-hidden="true"><i id="bar"></i></div><p id="known"></p></div>
 </div>
 <div class="try">
-<div><p>Try it: tap a word.</p><p class="line" id="line"></p></div>
+<div><p>Try it: tap a word, as you would in the apps.</p><p class="line" id="line"></p></div>
 <div class="sheet" aria-live="polite" id="sheet"></div>
 </div>
 </div></section>
 
 <section class="yomi band" id="yomitori"><div class="in">
 <div class="top"><h2>Yomitori<span>“reading” in Japanese</span></h2>
-<p>A dictionary that opens over any app. Press the bird, tap a word, carry on.</p></div>
+<p>A dictionary that opens over whatever you're reading, even where text can't be selected. Press the floating bird, tap a word, carry on.</p></div>
 <div class="watch">
 <figure><div class="phone"><div class="scr" role="img" aria-label="A word tapped on a page. A small sheet over it says what the word means"><img src="img/tap.webp" width="720" height="1600" alt=""><b class="ttl" data-t="title"></b><div class="page"><p data-t="page1"></p><p data-t="page2"></p></div><div class="low" data-t="low"></div></div></div><figcaption>Tap a word</figcaption></figure>
 <figure><div class="phone"><div class="scr" role="img" aria-label="A word tapped in a comic's speech bubble, with its meaning below"><img src="img/comic.webp" width="720" height="1600" alt=""><div class="comic"><div><p data-t="hello"></p><p data-t="listen"></p></div><div><p data-t="marked"></p></div><div><p data-t="hear"></p><p data-t="yes"></p></div></div><div class="low" data-t="low"></div></div></div><figcaption>In comics and games too</figcaption></figure>
 <ul class="facts">
-<li>Knows which of your languages is on the screen.</li>
-<li>Translates a sentence, or the whole screen.</li>
-<li>Works offline.</li>
-<li>Makes Anki cards, if you like.</li>
+<li>Finds a word in any of its forms.</li>
+<li>Learning several languages? It notices which one is on the screen.</li>
+<li>Translates a sentence, or the whole screen in place.</li>
+<li>Works offline once the dictionaries are on your phone.</li>
+<li>If you use Anki, one tap makes a card with the sentence, sound and picture.</li>
 </ul>
 </div>
 </div></section>
 
 <section class="kiki band" id="kikitori"><div class="in">
 <div class="top"><h2>Kikitori<span>“listening” in Japanese</span></h2>
-<p>A YouTube player for language learning. Tap a word, or hear a line again.</p></div>
+<p>A YouTube player for learning from the videos you'd like to watch anyway. Go through them line by line, tap the words you don't know, and listen again.</p></div>
 <div class="watch">
 <figure><div class="phone"><div class="scr" role="img" aria-label="A video playing in Kikitori with its lines below. The one being said is highlighted, its translation blurred"><picture><source srcset="img/kikitori-lines-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/kikitori-lines.webp" width="720" height="1600" loading="lazy" alt=""></picture><div class="list" data-t="list"></div></div></div><figcaption>Every line, every word</figcaption></figure>
 <figure id="ready" hidden><div class="phone"><div class="scr" role="img" aria-label="The Get ready tab under a video: words from it, their meanings, and the line they are in"><img src="img/kikitori-ready.webp" width="720" height="1600" loading="lazy" alt=""><div class="list words" data-t="words"></div></div></div><figcaption>Get ready for a video <small class="only">Japanese</small></figcaption></figure>
 <ul class="facts">
-<li>Pauses after a line, repeats it, or skips the silence.</li>
-<li>Translations stay blurred until you tap.</li>
-<li>One tap on the bird, and it's an ordinary video app.</li>
+<li>Pause after each line, repeat it, or skip the parts where nobody talks.</li>
+<li>Translations can stay blurred until you tap them, so you can guess first.</li>
+<li>Just want to watch? One tap on the bird turns all that off.</li>
 </ul>
 </div></div>
 <figure class="wide in"><div class="phone"><div class="scr full" role="img" aria-label="The video in full screen, with its lines beside it"><img src="img/kikitori-fullscreen.webp" width="1800" height="810" loading="lazy" alt=""><div class="list" data-t="list"></div></div></div></figure>
@@ -268,14 +271,14 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 <section class="band" id="together"><div class="in">
 <h2>Using them together</h2>
 <ol class="steps">
-<li><div class="pic"><p class="sub"><span data-t="marked"></span></p></div><h3>Tap a word in Kikitori</h3></li>
-<li><div class="pic"><div class="pop" data-t="pop"></div></div><h3>Yomitori opens over the video</h3></li>
-<li><div class="pic card"><div class="anki"><img src="img/garden.svg" alt=""><div data-t="pop"></div><p><span data-t="plain"></span><br>With its sound, link to 0:42</p></div></div><h3>Keep the moment as a card</h3><p>With its picture, its sound and a link back.</p></li>
+<li><div class="pic"><p class="sub"><span data-t="marked"></span></p></div><h3>Tap a word in Kikitori</h3><p>The video waits while you look.</p></li>
+<li><div class="pic"><div class="pop" data-t="pop"></div></div><h3>Yomitori opens over the video</h3><p>You see what the word means without leaving the video.</p></li>
+<li><div class="pic card"><div class="anki"><img src="img/garden.svg" alt=""><div data-t="pop"></div><p><span data-t="plain"></span><br>With its sound, link to 0:42</p></div></div><h3>Keep the moment as a card</h3><p>The picture, the spoken line and a link back to that second go into Anki.</p></li>
 </ol>
 </div></section>
 
 <section class="band all" id="everything"><div class="in">
-<div class="top"><h2>Everything they can do</h2><p>Open what you're curious about. <small class="only">Japanese</small> is only there for Japanese so far.</p></div>
+<div class="top"><h2>Everything they can do</h2><p>You don't need most of this to start, so just open what you're curious about. <small class="only">Japanese</small> marks what only works for Japanese so far.</p></div>
 <div class="cols">
 <div><h3><img src="img/yomitori.svg" alt="">Yomitori</h3>
 <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Reading the screen</b>Apps, games, manga, photos</span></summary><ul><li>Works over any app that allows screenshots: web pages, games, videos, comics, vertical text too.</li><li>Reads through the camera, and pictures you open or share with it.</li><li>Tap a word, swipe over exactly the characters you want, or swipe to the next word.</li><li>Zoom in, scroll on, join two text boxes, or correct a character it misread.</li><li>Opens with the floating bird, a tile in the quick settings, or the power button.</li><li>Keep a screen for later, with its text.</li></ul></details>
@@ -296,7 +299,7 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 
 <section class="setup band" id="setup"><div class="in top">
 <h2>Getting Yomitori going</h2>
-<div><p>Android is careful with apps that can read the screen, so it takes a few extra taps, once.</p>
+<div><p>Android is careful with apps that can read the screen, so Yomitori takes a few extra taps to set up, once. The next page shows every one of them, with pictures.</p>
 <a class="btn" href="setup.html">Show me, tap by tap</a>
 <p class="note">Only do this for apps you trust, as scammers want the same access. What Yomitori does with it is in <a href="https://github.com/niposch/yomitori">its code</a>.</p></div>
 </div></section>
