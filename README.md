@@ -1,11 +1,15 @@
 # tori.niposch.de
 
-The landing page for [Yomitori](https://github.com/niposch/yomitori) and [Kikitori](https://github.com/niposch/kikitori), two Android apps for learning Japanese.
+The landing page for [Yomitori](https://github.com/niposch/yomitori) and [Kikitori](https://github.com/niposch/kikitori), two Android apps for learning a language.
 
 It's one HTML file without a build step. GitHub Pages serves the `main` branch, so a push is live a minute later.
 
-- `img/`: the apps' icons, the birds, and screenshots from the apps' READMEs. The film in Kikitori's is [Sintel](https://durian.blender.org), © Blender Foundation, CC BY 3.0.
+- `img/`: the apps' icons, the birds, and screenshots from an emulator, with a story and a manga page made for them. The film in Kikitori's is [Sintel](https://durian.blender.org), © Blender Foundation, CC BY 3.0.
 - `fonts/`: [Zen Maru Gothic](https://github.com/googlefonts/zen-marugothic) under the [SIL Open Font License](fonts/OFL.txt), from the npm package `@fontsource/zen-maru-gothic`. Only the parts with characters used on the page are here: new Japanese text may need more of them, added to `fonts/fonts.css`.
+
+The page describes Yomitori 6.8.0 and Kikitori 1.3.0. What only works for Japanese is marked so.
+
+How well a language is covered in another (`known` in the script) is from Yomitori's `NativeDictionaries.kt`: `de99` means 99 % of the 6,000 commonest words have a meaning in German. Update it when the dictionaries there change.
 
 The download buttons ask GitHub for the latest release and link straight to its APK (Kikitori: the one for `arm64-v8a`). Without an answer they stay as written in the HTML.
 
