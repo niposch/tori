@@ -91,6 +91,14 @@ def tick(names, confirm):
     raise RuntimeError(f"Not in the list: {left}")
 
 
+def speak_english():
+    """The page is in English, so words are explained in it. Left alone, Yomitori takes another language, as English is among those learned"""
+    tap("My main language")
+    tap("English")
+    if find("OK"):
+        tap("OK")
+
+
 def first_start():
     """Goes through both apps' first start, with every language and its dictionaries (about 400 MB)"""
     if "/data/" not in shell("pm path de.niposch.yomitori"):
@@ -101,6 +109,7 @@ def first_start():
         return
     tap("Choose a language")
     tick(LANGUAGES, "OK")
+    speak_english()
     for _ in range(12):
         if find("Next"):
             break
