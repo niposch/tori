@@ -52,25 +52,29 @@ nav a:hover{text-decoration:underline}
 
 .dark{background:var(--dark);color:var(--cream)}
 .try{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 56px;align-items:center;margin-top:clamp(32px,4vw,48px)}
-.langs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
-.langs button{all:unset;cursor:pointer;font-weight:700;padding:8px 16px;min-height:28px;border-radius:99px;background:#4b3b2d}
-.langs button:hover{background:#5f4c3b}.langs button[aria-pressed=true]{background:#8FD6CC;color:#2B2118}
-.langs button:focus-visible{outline:3px solid #FFC43D;outline-offset:2px}
-.pair{margin-top:clamp(32px,4vw,52px);padding-top:clamp(26px,3vw,36px);border-top:2px dashed #6d5a49;display:grid;grid-template-columns:1.25fr 1fr;gap:18px 56px;align-items:center}
-.pair>p:first-child{font-size:clamp(20px,2.2vw,26px);font-weight:700;display:flex;flex-wrap:wrap;gap:12px 14px}
-.pair label{white-space:nowrap}
-.pair select{font:inherit;color:#2B2118;background:#FFC43D;border:0;border-radius:12px;padding:6px 10px;min-height:46px;max-width:60vw;margin-left:4px;cursor:pointer}
+.line:lang(zh),.line:lang(ko),.sheet :lang(zh),.sheet :lang(ko),[role=option]:lang(zh),[role=option]:lang(ko){font-family:system-ui,sans-serif}
+.pair{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:22px clamp(20px,3vw,44px);align-items:end;margin-top:clamp(26px,3vw,40px)}
+.pick{position:relative}.pick span{display:block;font-weight:700;margin-bottom:6px}
+.pick button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:56px;padding:8px 18px;border-radius:16px;background:#FFC43D;color:#2B2118;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pick+.pick button{background:#8FD6CC}
+.pick button::after{content:"";flex:none;width:10px;height:10px;border:solid;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.pick button[aria-expanded=true]::after{transform:translateY(3px) rotate(225deg)}
+.pick button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pick ul{position:absolute;z-index:5;top:calc(100% + 8px);left:0;right:0;max-height:min(330px,55vh);overflow-y:auto;overscroll-behavior:contain;list-style:none;padding:8px;border-radius:18px;background:#FFFDF6;color:#2B2118;box-shadow:0 0 0 3px #2B2118,0 14px 34px #0009;scrollbar-width:thin;scrollbar-color:#CDBFA8 transparent}
+.pick li{padding:9px 12px;min-height:44px;border-radius:11px;cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pick li small{font-size:14px;font-weight:500;color:#75614c}
+.pick li.at{background:#FFF0CC}.pick li[aria-selected=true]{background:#FFD978}.pick li.at[aria-selected=true]{box-shadow:inset 0 0 0 2px #2B2118}
 .bar{height:16px;border-radius:9px;background:#4b3b2d;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:#8FD6CC;transition:width .5s}
 .known p{margin-top:8px;font-weight:700}
-.pair .note{grid-column:1/-1;max-width:85ch;color:#E5D9C2}
+
 .line{font-size:clamp(27px,3.7vw,44px);font-weight:700;line-height:1.55;margin-top:6px}
 .line button{all:unset;cursor:pointer;border-radius:7px;padding:5px 2px;border-bottom:3px solid #8FD6CC}
 .line button:hover{background:#4b3b2d}
 .line button[aria-pressed=true]{background:#FFC43D;color:#2B2118;border-color:#E8862F}
 .line button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.sheet{background:#FFFDF6;color:#2B2118;border-radius:22px;padding:20px 24px;min-height:178px}
+.sheet{background:#FFFDF6;color:#2B2118;border-radius:22px;padding:20px 24px;min-height:150px}
 .sheet strong{font-size:33px;font-weight:700;line-height:1.3;margin-right:12px}
-.sheet small{display:block;font-size:15px;color:#1F5AA6;margin-top:4px}.sheet .in-your{font-size:14px;color:#75614c;margin-top:10px}
+.sheet small{display:block;font-size:15px;color:#1F5AA6;margin-top:4px}
 
 .open{padding-bottom:clamp(44px,6vw,80px);overflow:hidden}
 .tags{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,48px);padding-top:0}
@@ -79,9 +83,7 @@ nav a:hover{text-decoration:underline}
 .tags li::after{content:"";position:absolute;left:50%;top:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#2B2118}
 .tags li:nth-child(1){--t:#FFC43D;transform:rotate(-1.5deg)}.tags li:nth-child(2){--t:#FFF0CC;transform:rotate(1deg)}.tags li:nth-child(3){--t:#8FD6CC;transform:rotate(-.8deg)}
 .tags h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
-.code{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:34px}
-.code p{flex:1 1 420px;max-width:64ch}
-.code a{font-weight:700}
+.code{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:34px;font-weight:700}
 .yomi{background:var(--yel)}.kiki{background:var(--teal)}
 .top{display:grid;grid-template-columns:1fr 1.25fr;gap:20px 56px;align-items:end}
 .top p{font-size:19px;max-width:56ch}
@@ -155,13 +157,14 @@ footer p{max-width:85ch}
 @media(min-width:821px){nav{justify-content:center;gap:44px}}
 @media(max-width:820px){
 .tags{grid-template-columns:1fr;gap:0}.tags li{margin-top:38px;padding-block:24px 18px}.tags li+li::before{top:-34px;height:46px}
-.try,.pair,.top,.get,.cols{grid-template-columns:1fr}
+.try,.top,.get,.cols{grid-template-columns:1fr}
+.pair{grid-template-columns:1fr 1fr}.known{grid-column:1/-1}
 .watch{grid-template-columns:1fr 1fr}.watch .facts{grid-column:1/-1}
 .steps{grid-template-columns:1fr}.steps li{max-width:480px}
 }
 @media(max-width:640px){
 body{font-size:16px}
-.facts{columns:1}
+.facts{columns:1}.pair{gap:18px 12px}.pick button{font-size:17px;padding-inline:14px}.pick ul{right:auto;width:min(280px,calc(100vw - 36px))}.pick+.pick ul{left:auto;right:0}
 nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-radius:24px}.watch .phone img{border-radius:18px}.watch figcaption{font-size:15px;line-height:1.35}
 .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:10px 18px 12px;gap:18px}
 .shots figure{flex:0 0 72%;scroll-snap-align:center}
@@ -179,65 +182,62 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 <nav class="in"><a href="#languages">Languages</a><a href="#yomitori">Yomitori</a><a href="#kikitori">Kikitori</a><a href="#everything">Everything</a><a href="#download">Download</a></nav>
 <div class="say in">
 <h1>Two birds for learning languages</h1>
-<p>Read and watch in 18 languages, with the words explained in yours. Yomitori and Kikitori are Android apps by <a href="https://niposch.de">Nick</a>, a hobby project: open source, free, and without a subscription.</p>
+<p>Free Android apps, open source, without a subscription.</p>
 </div>
 <div class="perch"><figure><img src="img/bird-yomi.svg" alt="Yomitori's red bird with よ on its belly"></figure><figure><img src="img/bird-kiki.svg" alt="Kikitori's blue bird in headphones, with き on its belly"></figure></div>
 <div class="wire"></div>
-<div class="names"><div><a href="#yomitori"><b>Yomitori</b></a><p>looks up words on your screen</p><a class="btn" data-get="yomitori" href="https://github.com/niposch/yomitori/releases/latest">Download</a></div><div class="k"><a href="#kikitori"><b>Kikitori</b></a><p>plays videos with subtitles you can tap</p><a class="btn" data-get="kikitori" href="https://github.com/niposch/kikitori/releases/latest">Download</a></div></div>
+<div class="names"><div><a href="#yomitori"><b>Yomitori</b></a><p>looks up words on your screen</p><a class="btn" data-get="yomitori" href="https://github.com/niposch/yomitori/releases/latest">Download</a></div><div class="k"><a href="#kikitori"><b>Kikitori</b></a><p>plays videos with subtitles to tap</p><a class="btn" data-get="kikitori" href="https://github.com/niposch/kikitori/releases/latest">Download</a></div></div>
 </header>
 
 <main>
 <section class="open" id="open"><div class="in">
 <ul class="tags">
-<li><h2>No subscription</h2><p>No monthly plan, nothing to buy, no ads. You don't sign up for anything with me either.</p></li>
-<li><h2>Open source</h2><p>All the code is on GitHub under the GPL. Read it, change it, or build the apps yourself.</p></li>
-<li><h2>On your phone</h2><p>Your dictionaries, the text recognition and the lookups are on the phone. There's no server of mine and no tracking. The internet is there for videos, example sentences and word audio.</p></li>
+<li><h2>No subscription</h2><p>No ads and no account.</p></li>
+<li><h2>Open source</h2><p>Look inside, or join in.</p></li>
+<li><h2>On your phone</h2><p>No server of mine, no tracking.</p></li>
 </ul>
-<div class="code"><p>I make these in my spare time, on top of other people's open source apps. If you know some Kotlin or found a bug, come and join in.</p><a href="https://github.com/niposch/yomitori">Yomitori's code</a><a href="https://github.com/niposch/kikitori">Kikitori's code</a></div>
+<p class="code"><span>A hobby project by <a href="https://niposch.de">Nick</a></span><a href="https://github.com/niposch/yomitori">Yomitori's code</a><a href="https://github.com/niposch/kikitori">Kikitori's code</a></p>
 </div></section>
 
 <section class="dark band" id="languages"><div class="in">
-<div class="top"><h2>Learn one language, or five</h2><p>Japanese, English, Spanish, French, German, Italian, Korean, Chinese and ten more. You don't need English to use them: words come in your own language first.</p></div>
-<div class="try">
-<div><p id="try">Try it: tap a word.</p><div class="langs" role="group" aria-label="Language of the sentence" id="langs"></div><p class="line" id="line"></p></div>
-<div class="sheet" aria-live="polite" id="sheet"></div>
-</div>
+<h2>Which language is yours?</h2>
 <div class="pair">
-<p><label>I'm learning <select id="learn"></select></label> <label>and I speak <select id="speak"></select></label></p>
+<div class="pick"><span id="learn-l">I'm learning</span><button type="button" id="learn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="learn-o" aria-labelledby="learn-l learn"></button><ul role="listbox" id="learn-o" aria-labelledby="learn-l" hidden></ul></div>
+<div class="pick"><span id="speak-l">I speak</span><button type="button" id="speak" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="speak-o" aria-labelledby="speak-l speak"></button><ul role="listbox" id="speak-o" aria-labelledby="speak-l" hidden></ul></div>
 <div class="known" aria-live="polite"><div class="bar" aria-hidden="true"><i id="bar"></i></div><p id="known"></p></div>
-<p class="note">Counted on each language's 6,000 most common words. Where your language has no meaning for a word, you get the English one. The apps' own buttons are in English for now, Kikitori's partly in other languages.</p>
+</div>
+<div class="try">
+<div><p>Try it: tap a word.</p><p class="line" id="line"></p></div>
+<div class="sheet" aria-live="polite" id="sheet"></div>
 </div>
 </div></section>
 
 <section class="yomi band" id="yomitori"><div class="in">
 <div class="top"><h2>Yomitori<span lang="ja">読み取り, “reading”</span></h2>
-<p>A dictionary that opens over whatever you're reading: apps, web pages, games, videos and manga, even where text can't be selected. Press the floating bird, tap a word, carry on.</p></div>
+<p>A dictionary that opens over any app. Press the bird, tap a word, carry on.</p></div>
 <div class="shots">
 <figure><div class="phone"><img src="img/tap.webp" width="720" height="1600" alt="The word cantaban tapped on a Spanish page. A small sheet says it's from cantar, and what that means in German: singen"></div><figcaption>Tap a word</figcaption></figure>
 <figure><div class="phone"><img src="img/manga.webp" width="720" height="1600" alt="A word looked up in a Japanese manga page's speech bubble"></div><figcaption>In pictures and manga too</figcaption></figure>
 <figure><div class="phone"><img src="img/forms.webp" width="720" height="1600" alt="The sheet pulled up: the sentence, the verb cantar, and its conjugation with cantaban marked"></div><figcaption>Pull up for all its forms</figcaption></figure>
 </div>
 <ul class="facts">
-<li>Any form of a word finds it: <span lang="es">cantaban</span> leads to <span lang="es">cantar</span>, <span lang="ja">食べさせられなかった</span> to <span lang="ja">食べる</span>.</li>
-<li>Learning several languages? It notices which one is on the screen.</li>
-<li>It translates a sentence, or the whole screen in place.</li>
-<li>If you use Anki, a tap makes a card with the word, its sentence, audio and a screenshot.</li>
-<li>It reads the screen on the phone, and works offline once the dictionaries are there.</li>
+<li>Knows which of your languages is on the screen.</li>
+<li>Translates a sentence, or the whole screen.</li>
+<li>Works offline.</li>
+<li>Makes Anki cards, if you like.</li>
 </ul>
 </div></section>
 
 <section class="kiki band" id="kikitori"><div class="in">
 <div class="top"><h2>Kikitori<span lang="ja">聞き取り, “listening”</span></h2>
-<p>A YouTube player for learning a language from what you'd like to watch anyway. Go through a video line by line, tap the words you don't know, and listen again.</p></div>
+<p>A YouTube player for language learning. Tap a word, or hear a line again.</p></div>
 <div class="watch">
 <figure><div class="phone"><picture><source srcset="img/kikitori-lines-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/kikitori-lines.webp" width="720" height="1600" loading="lazy" alt="A film playing in Kikitori with its Spanish lines below. The one being said is highlighted, its translation blurred"></picture></div><figcaption>Every line, every word</figcaption></figure>
 <figure><div class="phone"><img src="img/kikitori-ready.webp" width="720" height="1600" loading="lazy" alt="The Get ready tab under the film: Japanese words from it, their meanings in German, and the line each is in"></div><figcaption>Get ready for a video <small class="only">Japanese</small></figcaption></figure>
 <ul class="facts">
-<li>Tap a word in the subtitles to look it up. The video waits.</li>
-<li>Pause after each line, repeat it, or hurry through the gaps where nobody talks.</li>
-<li>The translation stays blurred until you tap it, if you like.</li>
-<li>For Japanese videos, <b>Get ready</b> shows the words and grammar you may not know yet, before you watch.</li>
-<li>One tap on the bird turns all that off, for when you just want to watch.</li>
+<li>Pauses after a line, repeats it, or skips the silence.</li>
+<li>Translations stay blurred until you tap.</li>
+<li>One tap on the bird, and it's an ordinary video app.</li>
 </ul>
 </div></div>
 <figure class="wide in"><div class="phone"><img src="img/kikitori-fullscreen.webp" width="1800" height="810" loading="lazy" alt="The film in full screen, with the transcript beside it"></div>
@@ -247,14 +247,14 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 <section class="band" id="together"><div class="in">
 <h2>Using them together</h2>
 <ol class="steps">
-<li><div class="pic"><p class="sub" lang="ja"><span>鳥が<mark>鳴いている</mark></span></p></div><h3>Tap a word in Kikitori</h3><p>The video waits while you look.</p></li>
-<li><div class="pic"><div class="pop"><b lang="ja">鳴く</b><span lang="ja">なく</span><br>to sing (bird); to make a sound (animal)</div></div><h3>Yomitori opens over the video</h3><p>With the same dictionaries as everywhere else.</p></li>
-<li><div class="pic card"><div class="anki"><img src="img/scene.svg" alt=""><b lang="ja">鳴く</b><span lang="ja">なく</span><p><span lang="ja">庭で鳥が鳴いているのが聞こえる。</span><br>Line audio, link to 0:42</p></div></div><h3>Keep the moment as a card</h3><p>The video's frame, the line said aloud and a link back to that second go into Anki.</p></li>
+<li><div class="pic"><p class="sub" lang="ja"><span>鳥が<mark>鳴いている</mark></span></p></div><h3>Tap a word in Kikitori</h3></li>
+<li><div class="pic"><div class="pop"><b lang="ja">鳴く</b><span lang="ja">なく</span><br>to sing (bird); to make a sound (animal)</div></div><h3>Yomitori opens over the video</h3></li>
+<li><div class="pic card"><div class="anki"><img src="img/scene.svg" alt=""><b lang="ja">鳴く</b><span lang="ja">なく</span><p><span lang="ja">庭で鳥が鳴いているのが聞こえる。</span><br>Line audio, link to 0:42</p></div></div><h3>Keep the moment as a card</h3><p>With its picture, its sound and a link back.</p></li>
 </ol>
 </div></section>
 
 <section class="band all" id="everything"><div class="in">
-<div class="top"><h2>Everything they can do</h2><p>You don't need most of this to start. Open what you're curious about. <small class="only">Japanese</small> means it's only there for Japanese so far.</p></div>
+<div class="top"><h2>Everything they can do</h2><p>Open what you're curious about. <small class="only">Japanese</small> is only there for Japanese so far.</p></div>
 <div class="cols">
 <div><h3><img src="img/yomitori.svg" alt="">Yomitori</h3>
 <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Reading the screen</b>Apps, games, manga, photos</span></summary><ul><li>Works over any app that allows screenshots: web pages, games, videos, comics, vertical text too.</li><li>Reads through the camera, and pictures you open or share with it.</li><li>Tap a word, swipe over exactly the characters you want, or swipe to the next word.</li><li>Zoom in, scroll on, join two text boxes, or correct a character it misread.</li><li>Opens with the floating bird, a tile in the quick settings, or the power button.</li><li>Keep a screen for later, with its text.</li></ul></details>
@@ -275,17 +275,16 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 
 <section class="setup band" id="setup"><div class="in top">
 <h2>Getting Yomitori going</h2>
-<div><p>Android is careful with apps that can read the screen, and more so when they don't come from the Play Store. So there are quite a few taps, once. Here's every one of them, with pictures.</p>
+<div><p>Android is careful with apps that can read the screen, so it takes a few extra taps, once.</p>
 <a class="btn" href="setup.html">Show me, tap by tap</a>
-<p class="note">Scammers want the same access, so the warnings are there for a reason, and Google doesn't know this app. Only do this for apps you trust. What Yomitori does with it is in <a href="https://github.com/niposch/yomitori">its code</a>: it reads the screen when you ask it to, on the phone.</p></div>
+<p class="note">Only do this for apps you trust, as scammers want the same access. What Yomitori does with it is in <a href="https://github.com/niposch/yomitori">its code</a>.</p></div>
 </div></section>
 </main>
 
 <dialog id="before" aria-labelledby="before-h"><div class="pop-in">
 <img src="img/bird-yomi.svg" alt="">
 <h2 id="before-h">This one takes a few extra taps</h2>
-<p>Yomitori reads the words on your screen. Android is wary of apps that can do that, so Play Protect may block it at first, and there's a switch to unlock.</p>
-<p>It takes a few minutes, once. There's a page that shows every tap.</p>
+<p>Yomitori reads the words on your screen. Android is wary of such apps, so Play Protect may block it at first, and there's a switch to unlock.</p>
 <a class="btn" data-get="yomitori" href="https://github.com/niposch/yomitori/releases/latest">Download</a>
 <div class="row"><a href="setup.html">Show me every tap</a><button type="button">Not now</button></div>
 </div></dialog>
@@ -299,32 +298,33 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 <dl><dt>Needs</dt><dd>Android 7 or newer</dd><dt>Source</dt><dd><a href="https://github.com/niposch/kikitori">niposch/kikitori on GitHub</a></dd><dt>Licence</dt><dd>GPL-3.0</dd><dt>Based on</dt><dd><a href="https://github.com/aleixrodriala/newtube">NewTube</a> and <a href="https://github.com/yuliskov/SmartTube">SmartTube</a></dd></dl>
 <a class="btn" data-get="kikitori" href="https://github.com/niposch/kikitori/releases/latest">Download</a></div>
 </div>
-<footer><p>Something broken, or an idea? Open an issue for <a href="https://github.com/niposch/yomitori/issues">Yomitori</a> or <a href="https://github.com/niposch/kikitori/issues">Kikitori</a>.</p><p>Both are independent projects, not made or endorsed by the authors of the apps they build on. Kikitori isn't affiliated with YouTube.</p><p>The names are Japanese, as that's where it began: <span lang="ja">鳥</span> (tori) means bird, which is why there are two.</p><p>Meanings in your language come from <a href="https://www.wikdict.com">WikDict</a>, Wiktionary, JMdict, HanDeDict, CFDICT and the Korean Basic Dictionary.</p></footer>
+<footer><p>Something broken, or an idea? Open an issue for <a href="https://github.com/niposch/yomitori/issues">Yomitori</a> or <a href="https://github.com/niposch/kikitori/issues">Kikitori</a>.</p><p>Neither is made or endorsed by the authors of the apps they build on, and Kikitori isn't affiliated with YouTube.</p><p><span lang="ja">鳥</span> (tori) is Japanese for bird. The apps' own buttons are mostly in English so far.</p><p>Meanings in your language come from <a href="https://www.wikdict.com">WikDict</a>, Wiktionary, JMdict, HanDeDict, CFDICT and the Korean Basic Dictionary.</p></footer>
 </div></section>
 
 <script>
 {
-// One sentence in five languages, each explained in another. [as written, the word, its reading, what it means, its form]
-const tries={
-es:["Español","es","de",["Los ",["pájaros","pájaro","","Vogel","pájaros: plural"]," ",["cantan","cantar","","singen","cantan: present, ellos"]," en el ",["jardín","jardín","","Garten"],"."]],
-ja:["日本語","ja","en",[["庭","庭","にわ","garden; yard"],"で",["鳥","鳥","とり","bird"],"が",["鳴いている","鳴く","なく","to sing (bird); to make a sound (animal)","鳴いている: 〜ている, an action in progress"],"のが",["聞こえる","聞こえる","きこえる","to be heard; to be audible"],"。"]],
-en:["English","en","ja",["The ",["birds","bird","","鳥","birds: plural"]," are ",["singing","sing","","歌う、鳴く","singing: present participle"]," in the ",["garden","garden","","庭、庭園"],"."]],
-ko:["한국어","ko","fr",[["정원","정원","","jardin"],"에서 ",["새","새","","oiseau"],"가 ",["노래해요","노래하다","","chanter","노래해요: present, polite"],"."]],
-de:["Deutsch","de","tr",["Im ",["Garten","Garten","","bahçe","noun, masculine (der)"]," ",["singen","singen","","şarkı söylemek; ötmek"]," die ",["Vögel","Vogel","","kuş","Vögel: plural"],"."]]};
-const el=id=>document.getElementById(id),line=el("line"),sheet=el("sheet"),langs=el("langs");
-const names=new Intl.DisplayNames(["en"],{type:"language"}),named=c=>names.of(c);
-let now;
-const show=i=>{const w=tries[now][3][i],into=tries[now][2];
-line.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.id==="w"+i));
-sheet.innerHTML=`<strong lang="${now}">${w[1]}</strong><span lang="${now}">${w[2]}</span><p lang="${into}">${w[3]}</p>${w[4]?`<small>${w[4]}</small>`:""}<p class="in-your">${named(now)}, explained in ${named(into)}</p>`};
-const start=c=>{now=c;const w=tries[c][3];line.lang=c;
-langs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.lang===c));
-line.innerHTML=w.map((x,i)=>typeof x==="string"?x:`<button type="button" id="w${i}" aria-pressed="false">${x[0]}</button>`).join("");
-show(w.findIndex(x=>/^(鳴く|cantar|sing|노래하다|singen)$/.test(x[1])&&typeof x!=="string"))};
-langs.innerHTML=Object.keys(tries).map(c=>`<button type="button" lang="${c}">${tries[c][0]}</button>`).join("");
-langs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)start(b.lang)});
-line.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
-start("es");
+// The same sentence in every language Yomitori reads. A word: [as written, as in a dictionary, which of the three meanings, its reading]
+const lines={
+ja:[["庭","庭",2,"にわ"],"で",["鳥","鳥",0,"とり"],"が",["鳴いている","鳴く",1,"なく"],"。"],
+en:["The ",["birds","bird",0]," are ",["singing","sing",1]," in the ",["garden","garden",2],"."],
+es:["Los ",["pájaros","pájaro",0]," ",["cantan","cantar",1]," en el ",["jardín","jardín",2],"."],
+fr:["Les ",["oiseaux","oiseau",0]," ",["chantent","chanter",1]," dans le ",["jardin","jardin",2],"."],
+de:["Im ",["Garten","Garten",2]," ",["singen","singen",1]," die ",["Vögel","Vogel",0],"."],
+it:["Gli ",["uccelli","uccello",0]," ",["cantano","cantare",1]," in ",["giardino","giardino",2],"."],
+ko:[["정원","정원",2],"에서 ",["새","새",0],"가 ",["노래해요","노래하다",1],"."],
+zh:[["鸟儿","鸟儿",0,"niǎo'ér"],"在",["花园","花园",2,"huāyuán"],"里",["唱歌","唱歌",1,"chànggē"],"。"],
+pt:["Os ",["pássaros","pássaro",0]," ",["cantam","cantar",1]," no ",["jardim","jardim",2],"."],
+ru:[["Птицы","птица",0]," ",["поют","петь",1]," в ",["саду","сад",2],"."],
+nl:["De ",["vogels","vogel",0]," ",["zingen","zingen",1]," in de ",["tuin","tuin",2],"."],
+sv:[["Fåglarna","fågel",0]," ",["sjunger","sjunga",1]," i ",["trädgården","trädgård",2],"."],
+tr:[["Kuşlar","kuş",0]," ",["bahçede","bahçe",2]," ",["ötüyor","ötmek",1],"."],
+pl:[["Ptaki","ptak",0]," ",["śpiewają","śpiewać",1]," w ",["ogrodzie","ogród",2],"."],
+el:["Τα ",["πουλιά","πουλί",0]," ",["κελαηδούν","κελαηδώ",1]," στον ",["κήπο","κήπος",2],"."],
+uk:[["Птахи","птах",0]," ",["співають","співати",1]," у ",["саду","сад",2],"."],
+cs:[["Ptáci","pták",0]," ",["zpívají","zpívat",1]," na ",["zahradě","zahrada",2],"."],
+id:[["Burung-burung","burung",0]," ",["bernyanyi","bernyanyi",1]," di ",["taman","taman",2],"."]};
+// Bird, to sing, garden
+const means={en:["bird","to sing","garden"],de:["Vogel","singen","Garten"],fr:["oiseau","chanter","jardin"],es:["pájaro","cantar","jardín"],it:["uccello","cantare","giardino"],pt:["pássaro","cantar","jardim"],nl:["vogel","zingen","tuin"],pl:["ptak","śpiewać","ogród"],cs:["pták","zpívat","zahrada"],hu:["madár","énekel","kert"],ro:["pasăre","a cânta","grădină"],sv:["fågel","sjunga","trädgård"],da:["fugl","synge","have"],no:["fugl","synge","hage"],fi:["lintu","laulaa","puutarha"],tr:["kuş","ötmek","bahçe"],ru:["птица","петь","сад"],uk:["птах","співати","сад"],bg:["птица","пея","градина"],el:["πουλί","κελαηδώ","κήπος"],ar:["طائر","غنّى","حديقة"],fa:["پرنده","آواز خواندن","باغ"],hi:["पक्षी","गाना","बग़ीचा"],th:["นก","ร้องเพลง","สวน"],vi:["chim","hót","vườn"],id:["burung","bernyanyi","taman"],ko:["새","노래하다","정원"],ja:["鳥","鳴く","庭"],zh:["鸟","唱歌","花园"]};
 // How many percent of a language's common words are explained in another: Yomitori's NativeDictionaries.kt
 const known={
 ja:"de99 fr72 es74 it14 pt19 nl83 pl20 cs15 sv18 da11 fi18 tr12 ru93 bg11 el13 zh19",
@@ -345,16 +345,56 @@ el:"de81 fr89 es71 it69 pt68 nl63 pl76 cs66 sv64 da57 no38 fi65 tr58 ru71 bg61 i
 uk:"fr33 pl67 ru58",
 cs:"de89 fr86 es65 it68 pt63 nl60 pl76 sv66 da51 no35 fi64 tr53 ru75 bg54 el59 id35 ja56 zh36",
 id:"de11 fr63 pt16 nl11 pl10 sv14 ru23 ja13 zh15"};
-const speak=["en",...new Set(Object.values(known).join(" ").match(/[a-z]+/g))].sort((a,b)=>named(a).localeCompare(named(b),"en"));
-const fill=(s,l)=>s.innerHTML=l.map(c=>`<option value="${c}">${named(c)}</option>`).join("");
-const learn=el("learn"),mine=el("speak");
-fill(learn,Object.keys(known));fill(mine,speak);
-const rate=()=>{const a=learn.value,b=mine.value,n=a===b?null:b==="en"?100:+(known[a].match(new RegExp(b+"(\\d+)"))||[0,0])[1];
-el("bar").style.width=(n||0)+"%";
-el("known").textContent=n===null?"You know that one already!":b==="en"?"Everything is explained in English.":(n>=85?"Nearly all common words":n>=65?"Most common words":n>=40?"About half of the common words":n?"Only some common words":"No dictionary")+` in ${named(b)}`+(n?`, ${n}%.`:" yet, so you get English for now.")};
-const phone=(navigator.languages||[]).map(l=>l.slice(0,2).replace(/n[bn]/,"no")).find(l=>speak.includes(l)&&l!=="en")||"de";
-mine.value=phone;learn.value=phone==="ja"?"en":"ja";
-learn.addEventListener("change",rate);mine.addEventListener("change",rate);rate();
+const el=id=>document.getElementById(id),line=el("line"),sheet=el("sheet");
+const english=new Intl.DisplayNames(["en"],{type:"language"}),named=c=>english.of(c);
+const itself=c=>{const n=new Intl.DisplayNames([c],{type:"language"}).of(c);return n[0].toLocaleUpperCase(c)+n.slice(1)};
+const now={};
+const percent=()=>now.speak==="en"?100:+(known[now.learn].match(new RegExp(now.speak+"(\\d+)"))||[0,0])[1];
+const show=i=>{const w=lines[now.learn][i],into=percent()?now.speak:"en";
+line.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.id==="w"+i));
+sheet.innerHTML=`<strong lang="${now.learn}">${w[1]}</strong><span>${w[3]||""}</span><p lang="${into}" dir="auto">${means[into][w[2]]}</p>${w[0]===w[1]?"":`<small lang="${now.learn}">${w[0]} → ${w[1]}</small>`}`};
+const draw=()=>{const w=lines[now.learn],n=percent(),b=named(now.speak);
+line.lang=now.learn;
+line.innerHTML=w.map((x,i)=>typeof x==="string"?x:`<button type="button" id="w${i}" aria-pressed="false">${x[0]}</button>`).join("");
+show(w.findIndex(x=>x[2]===1&&typeof x!=="string"));
+el("bar").style.width=n+"%";
+el("known").textContent=now.speak==="en"?"Every word explained in English":n?`${n}% of common words in ${b}, the rest in English`:`No ${b} dictionary yet, so in English`;
+for(const k of ["learn","speak"]){el(k).textContent=itself(now[k]);el(k).lang=now[k];
+el(k+"-o").querySelectorAll("li").forEach(o=>o.setAttribute("aria-selected",o.dataset.c===now[k]))}};
+// Choosing the other one's language swaps the two, if it can be learned
+const choose=(k,c)=>{const o=k==="learn"?"speak":"learn";
+if(c===now[o])now[o]=o==="speak"||lines[now[k]]?now[k]:c==="ja"?"en":"ja";
+now[k]=c;draw()};
+line.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+const picker=(k,codes)=>{const b=el(k),list=el(k+"-o");let at=0,typed="",last=0;
+list.innerHTML=codes.map(c=>{const n=itself(c),e=named(c);return `<li role="option" id="${k}-${c}" data-c="${c}"><span lang="${c}">${n}</span>${n===e?"":`<small>${e}</small>`}</li>`}).join("");
+const all=[...list.children];
+const go=i=>{at=(i+all.length)%all.length;all.forEach((o,j)=>o.classList.toggle("at",j===at));b.setAttribute("aria-activedescendant",all[at].id);
+const o=all[at];if(o.offsetTop<list.scrollTop)list.scrollTop=o.offsetTop-8;else if(o.offsetTop+o.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=o.offsetTop+o.offsetHeight-list.clientHeight+8};
+const open=y=>{list.hidden=!y;b.setAttribute("aria-expanded",y);if(y)go(codes.indexOf(now[k]));else b.removeAttribute("aria-activedescendant")};
+const take=()=>{choose(k,codes[at]);open(false)};
+b.addEventListener("click",()=>open(list.hidden));
+b.addEventListener("blur",()=>open(false));
+list.addEventListener("pointerdown",e=>e.preventDefault());
+list.addEventListener("mousedown",e=>e.preventDefault());
+list.addEventListener("click",e=>{const o=e.target.closest("li");if(o){at=all.indexOf(o);take()}});
+list.addEventListener("pointermove",e=>{const o=e.target.closest("li");if(o&&e.pointerType==="mouse")all.forEach((x,j)=>{x.classList.toggle("at",x===o);if(x===o)at=j})});
+b.addEventListener("keydown",e=>{const shut=list.hidden,key=e.key;
+if(key==="Tab"||e.ctrlKey||e.metaKey||e.altKey)return;
+if(e.timeStamp-last>900)typed="";
+if(key==="Escape"){open(false);return}
+if(key==="Enter"||key===" "&&!typed){e.preventDefault();shut?open(true):take();return}
+const step={ArrowDown:1,ArrowUp:-1}[key];
+if(step){e.preventDefault();shut?open(true):go(at+step);return}
+if(key==="Home"||key==="End"){e.preventDefault();if(shut)open(true);go(key==="Home"?0:-1);return}
+if(key.length===1){e.preventDefault();if(shut)open(true);last=e.timeStamp;typed+=key.toLowerCase();
+const i=codes.findIndex(c=>[itself(c),named(c)].some(n=>n.toLowerCase().startsWith(typed)));if(i>=0)go(i)}})};
+const spoken=Object.keys(means).sort((a,b)=>named(a).localeCompare(named(b),"en"));
+picker("learn",Object.keys(lines));picker("speak",spoken);
+// The first of the visitor's languages there is, else English
+now.speak=(navigator.languages||[navigator.language||"en"]).map(l=>l.toLowerCase().split("-")[0].replace(/^n[bn]$/,"no")).find(l=>means[l])||"en";
+now.learn="es";if(now.speak==="es"||percent()<40)now.learn="en";
+draw();
 // The buttons go straight to the newest APK. Without an answer from GitHub they stay as they are.
 const file={yomitori:/\.apk$/,kikitori:/arm64-v8a\.apk$/};
 for(const repo in file)fetch(`https://api.github.com/repos/niposch/${repo}/releases/latest`).then(r=>r.ok?r.json():null).then(d=>{
