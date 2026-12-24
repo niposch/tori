@@ -4,7 +4,7 @@ The landing page for [Yomitori](https://github.com/niposch/yomitori) and [Kikito
 
 It's one HTML file without a build step. GitHub Pages serves the `main` branch, so a push is live a minute later.
 
-- `img/`: the apps' icons, the birds, and screenshots from an emulator, with a story and a manga page made for them. The film in Kikitori's is [Sintel](https://durian.blender.org), © Blender Foundation, CC BY 3.0.
+- `img/`: the apps' icons, the birds, and screenshots from an emulator with the words and the video taken out. The script writes the words back (`lines`, `story` and `means`), so the pictures are in the language the visitor learns.
 - `fonts/`: [Zen Maru Gothic](https://github.com/googlefonts/zen-marugothic) under the [SIL Open Font License](fonts/OFL.txt), from the npm package `@fontsource/zen-maru-gothic`. Only the parts with characters used on the page are here: new Japanese text may need more of them, added to `fonts/fonts.css`.
 
 The page describes Yomitori 6.8.0 and Kikitori 1.3.0. What only works for Japanese is marked so.

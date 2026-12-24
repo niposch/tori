@@ -87,16 +87,40 @@ nav a:hover{text-decoration:underline}
 .yomi{background:var(--yel)}.kiki{background:var(--teal)}
 .top{display:grid;grid-template-columns:1fr 1.25fr;gap:20px 56px;align-items:end}
 .top p{font-size:19px;max-width:56ch}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,56px);margin-top:clamp(32px,4vw,52px)}
-.shots figure:nth-child(odd) .phone,.steps li:nth-child(2) .pic{transform:rotate(-1.6deg)}.shots figure:nth-child(2) .phone,.steps li:nth-child(odd) .pic{transform:rotate(1.3deg)}
-.shots figcaption,.watch figcaption{margin-top:14px;font-weight:700;text-align:center}
+.steps li:nth-child(2) .pic{transform:rotate(-1.6deg)}.steps li:nth-child(odd) .pic{transform:rotate(1.3deg)}
+.watch figcaption{margin-top:14px;font-weight:700;text-align:center}
 .phone{border:7px solid #2B2118;border-radius:32px;overflow:hidden;background:#2B2118;max-width:320px;margin:auto}
 .phone img{width:100%;border-radius:24px}
+/* The app pictures have no words in them: the script writes these, in the language being learned. 1u is a pixel of the picture */
+.scr{position:relative;container-type:inline-size;line-height:1.35;font-family:Roboto,system-ui,sans-serif;color:#2B2118;overflow:hidden;border-radius:24px}
+.scr>*{--u:calc(100cqw/720)}.full>*{--u:calc(100cqw/1800)}
+.scr>b,.scr>div{position:absolute}.scr p,.scr i{margin:0;font-style:normal;max-width:none}
+.ttl{left:calc(126*var(--u));top:calc(66*var(--u));font-size:calc(36*var(--u));font-weight:400}
+.page{left:calc(34*var(--u));width:calc(650*var(--u));top:calc(520*var(--u));font-size:calc(46*var(--u));line-height:1.6}
+.page p+p{margin-top:calc(34*var(--u))}.page p,.ttl{text-decoration:underline #9CCBEA calc(2*var(--u));text-underline-offset:calc(8*var(--u))}
+.low{left:calc(28*var(--u));width:calc(664*var(--u));top:calc(1364*var(--u));font-size:calc(27*var(--u));line-height:1.4}
+.low b{display:block;font-size:calc(42*var(--u));font-weight:500;line-height:1.5;white-space:nowrap}.low b i{font-size:calc(27*var(--u));color:#75614c;margin-left:calc(14*var(--u))}
+.low small{display:block;font-size:calc(22*var(--u));color:#5d4c3a}
+.comic{left:calc(34*var(--u));top:calc(40*var(--u));width:calc(652*var(--u));height:calc(1160*var(--u));background:#fff;padding:calc(18*var(--u));display:grid;grid-template-rows:1fr 1.15fr 1fr;gap:calc(18*var(--u))}
+.comic>div{border:calc(5*var(--u)) solid #2B2118;background:url(img/garden.svg) center bottom/cover;filter:grayscale(1) contrast(1.15);padding:calc(16*var(--u));display:flex;justify-content:space-between;align-items:start;gap:calc(14*var(--u))}
+.comic>div:nth-child(2){filter:none}
+.comic p{background:#fff;border:calc(4*var(--u)) solid #2B2118;border-radius:calc(60*var(--u));padding:calc(12*var(--u)) calc(28*var(--u));font-size:calc(31*var(--u));font-weight:500;text-align:center}
+.comic p+p{align-self:end}.comic>div:nth-child(2) p{margin:auto;font-size:calc(36*var(--u));margin-top:0}
+.list{left:calc(14*var(--u));right:calc(14*var(--u));top:calc(545*var(--u));font-size:calc(39*var(--u));color:light-dark(#2B2118,#F3E9D6)}
+.list p{display:grid;grid-template-columns:calc(62*var(--u)) 1fr;gap:0 calc(12*var(--u));padding:calc(18*var(--u)) calc(14*var(--u));border-radius:calc(24*var(--u))}
+.list small{font-size:calc(21*var(--u));line-height:2;opacity:.75}
+.list .on{font-weight:700;background:light-dark(#BCE9E2,#1C5A57)}
+.list .on i{grid-column:2;font-size:calc(27*var(--u));font-weight:400;filter:blur(calc(7*var(--u)));opacity:.6}
+.list>small{display:block;padding-left:calc(14*var(--u));opacity:.8}
+.full .list{left:calc(1203*var(--u));right:calc(16*var(--u));top:calc(28*var(--u));font-size:calc(34*var(--u));color:#F3E9D6}.full .on{background:#1C5A57}
+.words{color:#2B2118}.words p{display:block;background:#FFF0CF;margin-bottom:calc(16*var(--u));padding:calc(20*var(--u)) calc(28*var(--u))}
+.words b{font-size:calc(40*var(--u))}.words i{font-size:calc(26*var(--u));margin-left:calc(14*var(--u));color:#75614c}.words span{display:block;font-size:calc(27*var(--u))}.words span+span{font-size:calc(31*var(--u));margin-top:calc(8*var(--u))}
 .facts{padding-left:1.1em;columns:2;column-gap:clamp(28px,5vw,72px);margin-top:clamp(32px,4vw,48px)}
 .facts li{break-inside:avoid;padding-bottom:12px;max-width:58ch}.facts li::marker{color:var(--ink)}
 
 .watch{display:grid;grid-template-columns:minmax(0,290px) minmax(0,290px) 1fr;gap:32px clamp(24px,3.5vw,56px);align-items:center;margin-top:clamp(32px,4vw,52px)}
 .watch .facts{columns:1;margin:0}
+.watch:has(>[hidden]){grid-template-columns:minmax(0,290px) 1fr}
 .watch figure:nth-child(1) .phone{transform:rotate(-1.6deg)}.watch figure:nth-child(2) .phone{transform:rotate(1.3deg)}
 .only{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;padding:0 9px;border-radius:99px;background:#C8321F;color:#fff;vertical-align:2px;white-space:nowrap}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,44px);align-items:start}
@@ -116,15 +140,16 @@ mark{background:#FFC43D;color:#2B2118;border-radius:4px;padding:0 2px}
 .note{font-size:14px;font-weight:500}
 
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(18px,4vw,48px);margin-top:40px}
-.pic{height:210px;border-radius:22px;overflow:hidden;margin-bottom:18px;position:relative;background:url(img/scene.svg) center/cover;color:#2B2118}
+.pic{height:210px;border-radius:22px;overflow:hidden;margin-bottom:18px;position:relative;background:url(img/garden.svg) center/cover;color:#2B2118}
 .pic .sub{position:absolute;inset:auto 0 22px;text-align:center;color:#fff;font-weight:700;font-size:19px}
 .pic .sub span{background:#000b;padding:5px 9px;border-radius:6px}
 .pic .pop{position:absolute;inset:auto 0 0;background:#FFFDF6;border-radius:20px 20px 0 0;padding:14px 20px 18px;line-height:1.4}
+.pop i,.anki i{font-style:normal}
 .pic .pop b{font-size:25px;margin-right:8px}
 .pic.card{background:var(--teal);display:grid;place-items:center}
 .anki{background:#FFFDF6;border-radius:12px;box-shadow:7px 7px 0 #1F5AA6;width:min(82%,270px);display:grid;grid-template-columns:104px 1fr;gap:4px 14px;padding:14px;line-height:1.35}
-.anki img{grid-row:span 2;height:100%;object-fit:cover;border-radius:7px}
-.anki b{font-size:24px}.anki p{grid-column:1/-1;font-size:14px;border-top:1.5px solid #d9cfba;padding-top:8px;margin-top:6px}
+.anki img{height:76px;width:104px;object-fit:cover;border-radius:7px}
+.anki b{display:block;font-size:22px;line-height:1.2}.anki div{align-self:center;overflow-wrap:anywhere}.anki div br{display:none}.anki div i{display:block}.anki p{grid-column:1/-1;font-size:14px;border-top:1.5px solid #d9cfba;padding-top:8px;margin-top:6px}
 .steps p{max-width:42ch}
 
 .setup{background:var(--yel)}
@@ -159,15 +184,13 @@ footer p{max-width:85ch}
 .tags{grid-template-columns:1fr;gap:0}.tags li{margin-top:38px;padding-block:24px 18px}.tags li+li::before{top:-34px;height:46px}
 .try,.top,.get,.cols{grid-template-columns:1fr}
 .pair{grid-template-columns:1fr 1fr}.known{grid-column:1/-1}
-.watch{grid-template-columns:1fr 1fr}.watch .facts{grid-column:1/-1}
+.watch{grid-template-columns:1fr 1fr}.watch .facts{grid-column:1/-1}.watch:has(>[hidden]){grid-template-columns:1fr}.watch:has(>[hidden]) .phone{max-width:290px}
 .steps{grid-template-columns:1fr}.steps li{max-width:480px}
 }
 @media(max-width:640px){
 body{font-size:16px}
 .facts{columns:1}.pair{gap:18px 12px}.pick button{font-size:17px;padding-inline:14px}.pick ul{right:auto;width:min(280px,calc(100vw - 36px))}.pick+.pick ul{left:auto;right:0}
 nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-radius:24px}.watch .phone img{border-radius:18px}.watch figcaption{font-size:15px;line-height:1.35}
-.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:10px 18px 12px;gap:18px}
-.shots figure{flex:0 0 72%;scroll-snap-align:center}
 }
 @media(prefers-reduced-motion:no-preference){
 .perch img{transform-origin:50% 100%;animation:bob 5s ease-in-out infinite}
@@ -213,43 +236,41 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 </div></section>
 
 <section class="yomi band" id="yomitori"><div class="in">
-<div class="top"><h2>Yomitori<span lang="ja">読み取り, “reading”</span></h2>
+<div class="top"><h2>Yomitori<span>“reading” in Japanese</span></h2>
 <p>A dictionary that opens over any app. Press the bird, tap a word, carry on.</p></div>
-<div class="shots">
-<figure><div class="phone"><img src="img/tap.webp" width="720" height="1600" alt="The word cantaban tapped on a Spanish page. A small sheet says it's from cantar, and what that means in German: singen"></div><figcaption>Tap a word</figcaption></figure>
-<figure><div class="phone"><img src="img/manga.webp" width="720" height="1600" alt="A word looked up in a Japanese manga page's speech bubble"></div><figcaption>In pictures and manga too</figcaption></figure>
-<figure><div class="phone"><img src="img/forms.webp" width="720" height="1600" alt="The sheet pulled up: the sentence, the verb cantar, and its conjugation with cantaban marked"></div><figcaption>Pull up for all its forms</figcaption></figure>
-</div>
+<div class="watch">
+<figure><div class="phone"><div class="scr" role="img" aria-label="A word tapped on a page. A small sheet over it says what the word means"><img src="img/tap.webp" width="720" height="1600" alt=""><b class="ttl" data-t="title"></b><div class="page"><p data-t="page1"></p><p data-t="page2"></p></div><div class="low" data-t="low"></div></div></div><figcaption>Tap a word</figcaption></figure>
+<figure><div class="phone"><div class="scr" role="img" aria-label="A word tapped in a comic's speech bubble, with its meaning below"><img src="img/comic.webp" width="720" height="1600" alt=""><div class="comic"><div><p data-t="hello"></p><p data-t="listen"></p></div><div><p data-t="marked"></p></div><div><p data-t="hear"></p><p data-t="yes"></p></div></div><div class="low" data-t="low"></div></div></div><figcaption>In comics and games too</figcaption></figure>
 <ul class="facts">
 <li>Knows which of your languages is on the screen.</li>
 <li>Translates a sentence, or the whole screen.</li>
 <li>Works offline.</li>
 <li>Makes Anki cards, if you like.</li>
 </ul>
+</div>
 </div></section>
 
 <section class="kiki band" id="kikitori"><div class="in">
-<div class="top"><h2>Kikitori<span lang="ja">聞き取り, “listening”</span></h2>
+<div class="top"><h2>Kikitori<span>“listening” in Japanese</span></h2>
 <p>A YouTube player for language learning. Tap a word, or hear a line again.</p></div>
 <div class="watch">
-<figure><div class="phone"><picture><source srcset="img/kikitori-lines-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/kikitori-lines.webp" width="720" height="1600" loading="lazy" alt="A film playing in Kikitori with its Spanish lines below. The one being said is highlighted, its translation blurred"></picture></div><figcaption>Every line, every word</figcaption></figure>
-<figure><div class="phone"><img src="img/kikitori-ready.webp" width="720" height="1600" loading="lazy" alt="The Get ready tab under the film: Japanese words from it, their meanings in German, and the line each is in"></div><figcaption>Get ready for a video <small class="only">Japanese</small></figcaption></figure>
+<figure><div class="phone"><div class="scr" role="img" aria-label="A video playing in Kikitori with its lines below. The one being said is highlighted, its translation blurred"><picture><source srcset="img/kikitori-lines-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/kikitori-lines.webp" width="720" height="1600" loading="lazy" alt=""></picture><div class="list" data-t="list"></div></div></div><figcaption>Every line, every word</figcaption></figure>
+<figure id="ready" hidden><div class="phone"><div class="scr" role="img" aria-label="The Get ready tab under a video: words from it, their meanings, and the line they are in"><img src="img/kikitori-ready.webp" width="720" height="1600" loading="lazy" alt=""><div class="list words" data-t="words"></div></div></div><figcaption>Get ready for a video <small class="only">Japanese</small></figcaption></figure>
 <ul class="facts">
 <li>Pauses after a line, repeats it, or skips the silence.</li>
 <li>Translations stay blurred until you tap.</li>
 <li>One tap on the bird, and it's an ordinary video app.</li>
 </ul>
 </div></div>
-<figure class="wide in"><div class="phone"><img src="img/kikitori-fullscreen.webp" width="1800" height="810" loading="lazy" alt="The film in full screen, with the transcript beside it"></div>
-<figcaption class="note">The film is <a href="https://durian.blender.org">Sintel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</figcaption></figure>
+<figure class="wide in"><div class="phone"><div class="scr full" role="img" aria-label="The video in full screen, with its lines beside it"><img src="img/kikitori-fullscreen.webp" width="1800" height="810" loading="lazy" alt=""><div class="list" data-t="list"></div></div></div></figure>
 </section>
 
 <section class="band" id="together"><div class="in">
 <h2>Using them together</h2>
 <ol class="steps">
-<li><div class="pic"><p class="sub" lang="ja"><span>鳥が<mark>鳴いている</mark></span></p></div><h3>Tap a word in Kikitori</h3></li>
-<li><div class="pic"><div class="pop"><b lang="ja">鳴く</b><span lang="ja">なく</span><br>to sing (bird); to make a sound (animal)</div></div><h3>Yomitori opens over the video</h3></li>
-<li><div class="pic card"><div class="anki"><img src="img/scene.svg" alt=""><b lang="ja">鳴く</b><span lang="ja">なく</span><p><span lang="ja">庭で鳥が鳴いているのが聞こえる。</span><br>Line audio, link to 0:42</p></div></div><h3>Keep the moment as a card</h3><p>With its picture, its sound and a link back.</p></li>
+<li><div class="pic"><p class="sub"><span data-t="marked"></span></p></div><h3>Tap a word in Kikitori</h3></li>
+<li><div class="pic"><div class="pop" data-t="pop"></div></div><h3>Yomitori opens over the video</h3></li>
+<li><div class="pic card"><div class="anki"><img src="img/garden.svg" alt=""><div data-t="pop"></div><p><span data-t="plain"></span><br>With its sound, link to 0:42</p></div></div><h3>Keep the moment as a card</h3><p>With its picture, its sound and a link back.</p></li>
 </ol>
 </div></section>
 
@@ -298,7 +319,7 @@ nav a{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-
 <dl><dt>Needs</dt><dd>Android 7 or newer</dd><dt>Source</dt><dd><a href="https://github.com/niposch/kikitori">niposch/kikitori on GitHub</a></dd><dt>Licence</dt><dd>GPL-3.0</dd><dt>Based on</dt><dd><a href="https://github.com/aleixrodriala/newtube">NewTube</a> and <a href="https://github.com/yuliskov/SmartTube">SmartTube</a></dd></dl>
 <a class="btn" data-get="kikitori" href="https://github.com/niposch/kikitori/releases/latest">Download</a></div>
 </div>
-<footer><p>Something broken, or an idea? Open an issue for <a href="https://github.com/niposch/yomitori/issues">Yomitori</a> or <a href="https://github.com/niposch/kikitori/issues">Kikitori</a>.</p><p>Neither is made or endorsed by the authors of the apps they build on, and Kikitori isn't affiliated with YouTube.</p><p><span lang="ja">鳥</span> (tori) is Japanese for bird. The apps' own buttons are mostly in English so far.</p><p>Meanings in your language come from <a href="https://www.wikdict.com">WikDict</a>, Wiktionary, JMdict, HanDeDict, CFDICT and the Korean Basic Dictionary.</p></footer>
+<footer><p>Something broken, or an idea? Open an issue for <a href="https://github.com/niposch/yomitori/issues">Yomitori</a> or <a href="https://github.com/niposch/kikitori/issues">Kikitori</a>.</p><p>Neither is made or endorsed by the authors of the apps they build on, and Kikitori isn't affiliated with YouTube.</p><p>“Tori” is Japanese for bird. The apps' own buttons are mostly in English so far.</p><p>Meanings in your language come from <a href="https://www.wikdict.com">WikDict</a>, Wiktionary, JMdict, HanDeDict, CFDICT and the Korean Basic Dictionary.</p></footer>
 </div></section>
 
 <script>
@@ -325,6 +346,8 @@ cs:[["Ptáci","pták",0]," ",["zpívají","zpívat",1]," na ",["zahradě","zahra
 id:[["Burung-burung","burung",0]," ",["bernyanyi","bernyanyi",1]," di ",["taman","taman",2],"."]};
 // Bird, to sing, garden
 const means={en:["bird","to sing","garden"],de:["Vogel","singen","Garten"],fr:["oiseau","chanter","jardin"],es:["pájaro","cantar","jardín"],it:["uccello","cantare","giardino"],pt:["pássaro","cantar","jardim"],nl:["vogel","zingen","tuin"],pl:["ptak","śpiewać","ogród"],cs:["pták","zpívat","zahrada"],hu:["madár","énekel","kert"],ro:["pasăre","a cânta","grădină"],sv:["fågel","sjunga","trädgård"],da:["fugl","synge","have"],no:["fugl","synge","hage"],fi:["lintu","laulaa","puutarha"],tr:["kuş","ötmek","bahçe"],ru:["птица","петь","сад"],uk:["птах","співати","сад"],bg:["птица","пея","градина"],el:["πουλί","κελαηδώ","κήπος"],ar:["طائر","غنّى","حديقة"],fa:["پرنده","آواز خواندن","باغ"],hi:["पक्षी","गाना","बग़ीचा"],th:["นก","ร้องเพลง","สวน"],vi:["chim","hót","vườn"],id:["burung","bernyanyi","taman"],ko:["새","노래하다","정원"],ja:["鳥","鳴く","庭"],zh:["鸟","唱歌","花园"]};
+// What else is said in the pictures: before and after that sentence
+const story={ja:["おはよう！","聞いて！","聞こえる？","うん、きれいだね！"],en:["Good morning!","Listen!","Can you hear them?","Yes, how beautiful!"],es:["¡Buenos días!","¡Escucha!","¿Los oyes?","Sí, ¡qué bonito!"],fr:["Bonjour !","Écoute !","Tu les entends ?","Oui, c'est beau !"],de:["Guten Morgen!","Hör mal!","Hörst du sie?","Ja, wie schön!"],it:["Buongiorno!","Ascolta!","Li senti?","Sì, che bello!"],ko:["좋은 아침!","들어 봐!","들려?","응, 정말 예쁘다!"],zh:["早上好！","你听！","听见了吗？","听见了，真好听！"],pt:["Bom dia!","Escuta!","Consegues ouvi-los?","Sim, que bonito!"],ru:["Доброе утро!","Послушай!","Слышишь их?","Да, как красиво!"],nl:["Goedemorgen!","Luister!","Hoor je ze?","Ja, wat mooi!"],sv:["God morgon!","Lyssna!","Hör du dem?","Ja, vad vackert!"],tr:["Günaydın!","Dinle!","Duyuyor musun?","Evet, ne güzel!"],pl:["Dzień dobry!","Posłuchaj!","Słyszysz je?","Tak, jak pięknie!"],el:["Καλημέρα!","Άκου!","Τα ακούς;","Ναι, τι όμορφα!"],uk:["Доброго ранку!","Послухай!","Чуєш їх?","Так, як гарно!"],cs:["Dobré ráno!","Poslouchej!","Slyšíš je?","Ano, to je krása!"],id:["Selamat pagi!","Dengar!","Kamu dengar?","Ya, indah sekali!"]};
 // How many percent of a language's common words are explained in another: Yomitori's NativeDictionaries.kt
 const known={
 ja:"de99 fr72 es74 it14 pt19 nl83 pl20 cs15 sv18 da11 fi18 tr12 ru93 bg11 el13 zh19",
@@ -353,7 +376,19 @@ const percent=()=>now.speak==="en"?100:+(known[now.learn].match(new RegExp(now.s
 const show=i=>{const w=lines[now.learn][i],into=percent()?now.speak:"en";
 line.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.id==="w"+i));
 sheet.innerHTML=`<strong lang="${now.learn}">${w[1]}</strong><span>${w[3]||""}</span><p lang="${into}" dir="auto">${means[into][w[2]]}</p>${w[0]===w[1]?"":`<small lang="${now.learn}">${w[0]} → ${w[1]}</small>`}`};
-const draw=()=>{const w=lines[now.learn],n=percent(),b=named(now.speak);
+const text=(c,mark)=>lines[c].map(x=>typeof x==="string"?x:x[2]===mark?`<mark>${x[0]}</mark>`:x[0]).join("");
+// Everything in the pictures that's in the language being learned
+const pictures=()=>{const c=now.learn,into=percent()?now.speak:"en",word=k=>lines[c].find(x=>x[2]===k&&typeof x!=="string"),w=word(1),n=word(2)[1],s=story[c],gap=/ja|zh/.test(c)?"":" ";
+const mean=k=>`<span lang="${into}" dir="auto">${means[into][k]}</span>`,read=x=>x[3]?`<i>${x[3]}</i>`:"";
+const row=(t,x)=>`<p><small>${t}</small><span>${x}</span></p>`;
+const all={title:n[0].toLocaleUpperCase(c)+n.slice(1),page1:[s[0],s[1],text(c,1)].join(gap),page2:s[2]+gap+s[3],hello:s[0],listen:s[1],hear:s[2],yes:s[3],marked:text(c,1),plain:text(c),
+low:`<b>${w[1]}${read(w)}</b>${mean(1)}<small lang="en">Pull up for all of it</small>`,
+pop:`<b>${w[1]}</b>${read(w)}<br>${mean(1)}`,
+list:`<small lang="en">${named(c)} subtitles</small>${row("0:31",s[0])}${row("0:36",s[1])}<p class="on"><small>0:42</small><span>${text(c)}</span><i>${text(lines[into]&&into!==c?into:c==="en"?"es":"en")}</i></p>${row("0:47",s[2])}${row("0:52",s[3])}`,
+words:`<small lang="en">Words you may not know yet</small>${[1,0,2].map(k=>`<p><b>${word(k)[1]}</b>${read(word(k))}${mean(k)}<span>${text(c,k)}</span></p>`).join("")}`};
+document.querySelectorAll("[data-t]").forEach(e=>{e.lang=c;e.innerHTML=all[e.dataset.t]});
+el("ready").hidden=c!=="ja"};
+const draw=()=>{pictures();const w=lines[now.learn],n=percent(),b=named(now.speak);
 line.lang=now.learn;
 line.innerHTML=w.map((x,i)=>typeof x==="string"?x:`<button type="button" id="w${i}" aria-pressed="false">${x[0]}</button>`).join("");
 show(w.findIndex(x=>x[2]===1&&typeof x!=="string"));
