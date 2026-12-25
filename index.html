@@ -377,7 +377,7 @@ el("ready").hidden=c!=="ja"};
 const by=(v,sa="")=>`<a href="https://creativecommons.org/licenses/by${sa}/${v}/">CC BY${sa.toUpperCase()} ${v}</a>`,voice=f=>`Voice: <a href="https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-${f}.wav">Fukujinzuke, Lingua Libre</a>, ${by("4.0")}.`;
 const clips={yomitori:[
 ["yomitori-web-page","From a web page to an Anki card",`Page: <a href="https://ja.wikipedia.org/wiki/味噌汁">味噌汁</a>, the authors of Japanese Wikipedia, ${by("4.0","-sa")}.`],
-["yomitori-manga","A word in a manga",`Manga: <a href="https://densho810.com/free/">Give My Regards to Black Jack SHUHO SATO</a>. ${voice("寝る")}`]],kikitori:[
+["yomitori-manga","A word in a manga",`Manga: <a href="https://densho810.com/free/"><span lang="ja">ブラックジャックによろしく　佐藤秀峰</span> (Give My Regards to Black Jack SHUHO SATO)</a>. ${voice("寝る")}`]],kikitori:[
 ["kikitori-japanese","With Yomitori, a scene becomes a card",`Video: <a href="https://www.youtube.com/watch?v=nZsNDD2I_Mc">『サルとカニ』</a>, 挨拶好きの好日, ${by("3.0")}, excerpt. ${voice("ネックレス")}`],
 ["kikitori-spanish","The same with a video in Spanish",`Video: <a href="https://www.youtube.com/watch?v=x73T37nG-JE">¿Cómo se generan Nuevas Especies?</a>, Tamandúa Estudio and Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, ${by("3.0")}, excerpt.`]]};
 for(const e of document.querySelectorAll("[data-clips]")){const list=clips[e.dataset.clips];
