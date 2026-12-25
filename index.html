@@ -104,7 +104,7 @@ nav a:hover{text-decoration:underline}
 .facts li{break-inside:avoid;padding-bottom:12px;max-width:58ch}.facts li::marker{color:var(--ink)}
 
 .watch{display:grid;grid-template-columns:minmax(0,290px) minmax(0,290px) 1fr;gap:32px clamp(24px,3.5vw,56px);align-items:center;margin-top:clamp(32px,4vw,52px)}
-.watch .facts{columns:1;margin:0}
+.watch .facts{columns:1;margin:0}.three{grid-template-columns:repeat(3,minmax(0,290px));justify-content:space-around}.three .facts{grid-column:1/-1;columns:2;column-gap:clamp(24px,3.5vw,56px);margin-top:12px}.three figure:nth-child(3) .phone{transform:rotate(-.8deg)}
 .watch:has(>[hidden]){grid-template-columns:minmax(0,290px) 1fr}
 .watch figure:nth-child(1) .phone{transform:rotate(-1.6deg)}.watch figure:nth-child(2) .phone{transform:rotate(1.3deg)}
 .only{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;padding:0 9px;border-radius:99px;background:#C8321F;color:#fff;vertical-align:2px;white-space:nowrap}
@@ -169,13 +169,13 @@ footer p{max-width:85ch}
 .tags{grid-template-columns:1fr;gap:0}.tags li{margin-top:38px;padding-block:24px 18px}.tags li+li::before{top:-34px;height:46px}
 .try,.top,.get,.cols{grid-template-columns:1fr}
 .pair{grid-template-columns:1fr 1fr}.known{grid-column:1/-1}
-.watch{grid-template-columns:1fr 1fr}.watch .facts{grid-column:1/-1}.watch:has(>[hidden]){grid-template-columns:1fr}.watch:has(>[hidden]) .phone{max-width:290px}
+.watch:not(.three){grid-template-columns:1fr 1fr}.three{gap:32px 24px}.watch .facts{grid-column:1/-1}.watch:has(>[hidden]){grid-template-columns:1fr}.watch:has(>[hidden]) .phone{max-width:290px}
 .steps{grid-template-columns:1fr}.steps li{max-width:480px}
 }
 @media(max-width:640px){
 body{font-size:16px}
 .facts{columns:1}.pair{gap:18px 12px}.pick button{font-size:17px;padding-inline:14px}.pick ul{right:auto;width:min(280px,calc(100vw - 36px))}.pick+.pick ul{left:auto;right:0}
-nav a{font-size:15px}.clips{gap:28px 16px}.clips button::before{width:60px;height:60px;border-width:4px}.clips button::after{border-width:13px 0 13px 21px;margin-left:6px}.clips figure:not(.on){width:calc(50% - 8px)}.clips .phone{border-width:5px}.clips figure:not(.on) figcaption{font-size:15px}.watch{gap:24px 16px}.watch .phone{border-width:5px;border-radius:24px}.watch .phone img{border-radius:18px}.watch figcaption{font-size:15px;line-height:1.35}
+nav a{font-size:15px}.clips{gap:28px 16px}.clips button::before{width:60px;height:60px;border-width:4px}.clips button::after{border-width:13px 0 13px 21px;margin-left:6px}.clips figure:not(.on){width:calc(50% - 8px)}.clips .phone{border-width:5px}.clips figure:not(.on) figcaption{font-size:15px}.watch{gap:24px 16px}.three{grid-template-columns:1fr 1fr}.three figure:nth-child(3){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}.three .facts{columns:1}.watch .phone{border-width:5px;border-radius:24px}.watch .phone img{border-radius:18px}.watch figcaption{font-size:15px;line-height:1.35}
 }
 @media(prefers-reduced-motion:no-preference){
 .perch img{transform-origin:50% 100%;animation:bob 5s ease-in-out infinite}
@@ -224,9 +224,10 @@ nav a{font-size:15px}.clips{gap:28px 16px}.clips button::before{width:60px;heigh
 <section class="yomi band" id="yomitori"><div class="in">
 <div class="top"><h2>Yomitori<span>“reading” in Japanese</span></h2>
 <p>A dictionary that opens over whatever you're reading, even where text can't be selected. Press the floating bird, tap a word, carry on.</p></div>
-<div class="watch">
+<div class="watch three">
 <figure><div class="phone"><img data-app="page" src="img/app/page-es.webp" width="720" height="1600" loading="lazy" alt="A word tapped on a page. A small sheet over it says what the word means"></div><figcaption>Tap a word</figcaption></figure>
 <figure><div class="phone"><img data-app="comic" src="img/app/comic-es.webp" width="720" height="1600" loading="lazy" alt="A word tapped in a comic's speech bubble, with its meaning below"></div><figcaption>In comics and games too</figcaption></figure>
+<figure><div class="phone"><img data-app="home" src="img/app/home-es.webp" width="720" height="1600" loading="lazy" alt="Yomitori's home screen: a search box, the languages, buttons to translate and for saved pages, and the words searched last"></div><figcaption>Or open it and search</figcaption></figure>
 <ul class="facts">
 <li>Finds a word in any of its forms.</li>
 <li>Learning several languages? It usually notices which one is on the screen.</li>

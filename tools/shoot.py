@@ -1,6 +1,6 @@
 """Takes the page's screenshots of both apps on an emulator. README.md says how, AGENTS.md says when."""
 import base64, io, re, sys, time
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageStat
 import emulator, pages
 from phone import adb, back, find, picture, screen, seek, shell, swipe, tap, tap_at, wait
 
@@ -86,6 +86,47 @@ def look_up(at, name):
         tap("Auto.*", pause=2)
 
 
+def bring(name):
+    """Scrolls the row of languages on Yomitori's home screen until [name] is all there"""
+    for way in [600] * 6 + [-900] * 6 + [600] * 6:
+        chip = find(name)
+        if chip and (chip[3][0] > 60 or name == OWN["ja"]) and chip[3][2] < 1030:
+            return chip[3]
+        shell(f"input swipe {540 + way // 2} 443 {540 - way // 2} 443 600")
+        time.sleep(0.7)
+    raise RuntimeError(f"There's no {name} in the row")
+
+
+def home(codes):
+    """Yomitori's home screen, with each language chosen and a few words of it searched"""
+    def show():
+        shell("am start -n de.niposch.yomitori/.SearchActivity -f 0x10008000")
+        time.sleep(3)
+        if "mInputShown=true" in shell("dumpsys input_method"):
+            back()
+
+    reader(True)
+    show()
+    # An offer that's gone once it's been looked at
+    if find("More to download"):
+        tap("More to download", pause=3)
+        show()
+    for code in codes:
+        if find("Clear"):
+            tap("Clear")
+            if find("OK|Clear"):
+                tap("OK|Clear")
+        x0, y0, x1, y1 = bring(OWN[code])
+        tap_at((x0 + x1) / 2, (y0 + y1) / 2, 1.5)
+        for word in [re.search(r"\[(.*?)\]", "".join(pages.STORY["comic"][code]))[1]] + [part[1] for part in pages.LINES[code] if isinstance(part, list)]:
+            shell(f"am start -f 0x10008000 -n de.niposch.yomitori/.SearchActivity --es de.niposch.yomitori.QUERY '{word}'")
+            time.sleep(3)
+        show()
+        bring(OWN[code])
+        time.sleep(1.5)
+        save(steady(), f"home-{code}", 720)
+
+
 def yomitori(codes):
     """A word tapped on a page, and one in a comic, for each language"""
     reader(False)
@@ -113,13 +154,16 @@ def yomitori(codes):
         back(3)
 
 
-# Blender's films (CC BY 3.0, credited on the page), each with a moment worth showing and the languages it has subtitles in
+# Blender's films (CC BY 3.0, credited on the page): the second to play from, the picture to stop at (it comes up to 25 s later) and the languages it has subtitles in
 FILMS = {
-    ("eRsGyueVLvQ", 133): "en es fr de it pt nl ru pl sv tr el uk zh ja",
-    ("R6MlUcmOul8", 22): "cs id",
+    ("eRsGyueVLvQ", 200, "sintel"): "en es fr de it pt nl ru pl sv tr el uk zh ja",
+    ("R6MlUcmOul8", 15, "tears"): "cs id",
 }
 NAMES = dict(ja="Japanese", en="English", es="Spanish", fr="French", de="German", it="Italian", ko="Korean", zh="Chinese", pt="Portuguese",
              ru="Russian", nl="Dutch", sv="Swedish", tr="Turkish", pl="Polish", el="Greek", uk="Ukrainian", cs="Czech", id="Indonesian")
+# As Yomitori calls them
+OWN = dict(ja="日本語", en="English", es="Español", fr="Français", de="Deutsch", it="Italiano", ko="한국어", zh="中文", pt="Português",
+           ru="Русский", nl="Nederlands", sv="Svenska", tr="Türkçe", pl="Polski", el="Ελληνικά", uk="Українська", cs="Čeština", id="Bahasa Indonesia")
 # Kikitori's play button and its immersion menu, upright; an empty part of the film and the button for the lines beside it, in full screen
 PLAY, MENU, FILM, BESIDE = (539, 2258), (1017, 734), (700, 300), (2085, 74)
 # The tabs under the film
@@ -131,18 +175,29 @@ def turn(sideways):
     time.sleep(3)
 
 
+def play_until(film, second, moment):
+    """Plays the film and stops it when it looks like tools/[moment].webp"""
+    wanted = Image.open(pages.TOOLS / f"{moment}.webp").convert("RGB")
+    for _ in range(3):
+        shell("am force-stop de.niposch.kikitori")
+        shell(f"am start -a android.intent.action.VIEW -d 'https://www.youtube.com/watch?v={film}&t={second}' -p de.niposch.kikitori")
+        end = time.time() + 45
+        while time.time() < end:
+            now = grab().crop((0, 150, 1080, 584)).resize(wanted.size)
+            if sum(ImageStat.Stat(ImageChops.difference(now, wanted)).mean) / 3 < 14:
+                # Nothing on Kikitori's player can be found by its text, so it's tapped by place
+                return tap_at(*PLAY, pause=2)
+    raise RuntimeError(f"Didn't see tools/{moment}.webp in {film}")
+
+
 def kikitori(codes):
     """The film paused at one line, upright and in full screen, with each language's subtitles"""
     reader(False)
-    for (film, second), has in FILMS.items():
+    for (film, second, moment), has in FILMS.items():
         wanted = [code for code in has.split() if code in codes]
         if not wanted:
             continue
-        shell("am force-stop de.niposch.kikitori")
-        shell(f"am start -a android.intent.action.VIEW -d 'https://www.youtube.com/watch?v={film}&t={second}' -p de.niposch.kikitori")
-        time.sleep(14)
-        # Nothing on Kikitori's player can be found by its text, so it's tapped by place
-        tap_at(*PLAY, pause=2)
+        play_until(film, second, moment)
         # In full screen the lines beside the film are off to begin with, then they stay
         turn(True)
         tap_at(*FILM, pause=0.7)
@@ -172,7 +227,7 @@ if __name__ == "__main__":
         emulator.update()
         emulator.first_start()
         status_bar()
-        apps = {"yomitori": yomitori, "kikitori": kikitori}
+        apps = {"home": home, "yomitori": yomitori, "kikitori": kikitori}
         given = sys.argv[1:]
         for app in [a for a in given if a in apps] or apps:
             apps[app]([c for c in given if c in pages.LINES] or list(pages.LINES))

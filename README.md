@@ -14,14 +14,15 @@ The page describes Yomitori 6.8.0 and Kikitori 1.3.0. What only works for Japane
 ## Taking the screenshots again
 
 ```
-python tools/shoot.py                    all of them, about 15 minutes
-python tools/shoot.py yomitori es fr     just one app's, or some languages'
+python tools/shoot.py                    all of them, about 30 minutes
+python tools/shoot.py home es fr         just some (home, yomitori or kikitori), or some languages'
 ```
 
 It starts an emulator of its own (`screenshots`), installs the latest releases of both apps, takes the pictures, writes them to `img/app/` and shuts the emulator down. The first time it makes the emulator and downloads the dictionaries of all 18 languages, which stay for the next time. It needs Python with Pillow, `adb` and `gh` on the path, and Android Studio's Android 16 image (`android-36.1`, Google Play, x86_64).
 
+- `home` is Yomitori's home screen after a few words were searched.
 - `page` and `comic` are Yomitori over a page and a comic made from `lines` in `index.html` and `tools/story.json`. In the comic, the word in brackets is the one tapped: choose one whose first meanings are friendly in Yomitori's dictionary.
-- `lines` and `full` are Kikitori playing [Sintel](https://durian.blender.org), or [Tears of Steel](https://mango.blender.org) for Czech and Indonesian, both © Blender Foundation, CC BY 3.0. Neither has Korean subtitles, so Korean shows the English ones. `ready` is the Get ready tab, for Japanese.
+- `lines` and `full` are Kikitori playing [Sintel](https://durian.blender.org), or [Tears of Steel](https://mango.blender.org) for Czech and Indonesian, both © Blender Foundation, CC BY 3.0. The film stops when it looks like `tools/sintel.webp` or `tools/tears.webp`. Neither has Korean subtitles, so Korean shows the English ones. `ready` is the Get ready tab, for Japanese.
 
 If the apps' buttons move, the script stops and says what it was looking for and what was on the screen. The few places it taps without looking are at the top of `tools/shoot.py`.
 
